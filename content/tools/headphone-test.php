@@ -53,7 +53,7 @@ return array(
 		'Turn your device volume <strong>low</strong>, connect your headphones or earbuds and put them on the right way round (look for the L and R marks).',
 		'Press <strong>Left ear</strong>. You should hear the tone only in your left ear. Then press <strong>Right ear</strong>, and <strong>Both</strong>, which should sound centered inside your head.',
 		'Press <strong>Left &harr; right pan</strong>. The sound should travel smoothly from ear to ear and back with no gap or jump.',
-		'Try the <strong>bass</strong> tones from 120 Hz down to 30 Hz, and the bass sweep. Note where the sound fades or starts to rattle.',
+		'Try the <strong>bass</strong> tones from 120 Hz down to 30 Hz, and the bass sweep. Note where the sound fades or starts to rattle. For the top end, the <a href="/hearing-frequency-test/">hearing frequency test</a> plays 8 to 20 kHz tones and shows whether your headphones (and your ears) reach the highest frequencies.',
 		'Play <strong>In phase</strong> and then <strong>Out of phase</strong>. If "out of phase" sounds more centered than "in phase", one side of your headphones is wired with reversed polarity.',
 	),
 	'howto_title'  => 'How to test your headphones',

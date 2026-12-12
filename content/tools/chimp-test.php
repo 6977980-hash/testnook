@@ -31,14 +31,17 @@ return array(
 	),
 	'howto_title'    => 'How to take the chimp test',
 	'results'        => '<p>Your score is the number of squares in the last round you were playing. It measures <strong>working memory capacity</strong> for positions, the number of items you can hold at once, plus how quickly you can encode them.</p>
+<p>No study has published an average score for this untimed online version, and Testnook does not collect chimp test scores, so the table below is a rough guide rather than a measured average. It is anchored on the research on working memory span: about seven items for simple lists (Miller, 1956) and about four "chunks" when people cannot group items (Cowan, 2001). Practice and strategy move chimp test scores far beyond those limits, as the studies with trained students showed.</p>
 <div class="table-scroll"><table>
-<thead><tr><th>Score</th><th>Rating</th></tr></thead>
+<thead><tr><th>Score</th><th>What it usually means (rough guide)</th></tr></thead>
 <tbody>
-<tr><td>Under 7</td><td>Below average. Most people pass 7 after a few rounds of practice.</td></tr>
-<tr><td>7-9</td><td>Average. The classic "seven plus or minus two" working memory span.</td></tr>
-<tr><td>10-13</td><td>Above average. You are using chunking or a scanning pattern.</td></tr>
-<tr><td>14 and over</td><td>Exceptional. Few people reach this without a lot of practice.</td></tr>
+<tr><td>Under 7</td><td>A normal first try. Most people pass 7 after a few rounds of practice.</td></tr>
+<tr><td>7-9</td><td>A typical span. Around the classic "seven plus or minus two" for simple lists.</td></tr>
+<tr><td>10-13</td><td>Good. You are using chunking or a scanning pattern.</td></tr>
+<tr><td>14-19</td><td>Very good. Usually takes practice and a fixed strategy, such as tracing the path.</td></tr>
+<tr><td>20 and over</td><td>Exceptional. Memory sport level.</td></tr>
 </tbody></table></div>
+<p><strong>Is 16 a good chimp test score?</strong> Yes. 16 is more than twice the classic span of about seven, which means you have a method that works, such as chunking the squares into shapes. Scores in the high teens are a strong result on any device, and on a phone, where the grid is smaller, even more so. More detail in our guide <a href="/what-is-a-good-chimp-test-score/">what is a good chimp test score</a>.</p>
 <p>The chimpanzee in the original study, Ayumu, could do 9 numbers after seeing them for 210 milliseconds, and his accuracy barely dropped when the display time was cut. People given the same task were slower and less accurate at short display times, though with unlimited time to look, as on this page, adults usually match or beat him. The point of the study was not that chimps are smarter but that young chimpanzees seem to have a very fast photographic-style memory that humans trade away for language.</p>',
 	'extra'          => array(
 		array(
@@ -61,12 +64,20 @@ return array(
 	),
 	'faq'            => array(
 		array( 'What is the chimp test?', 'A memory test from a 2007 Kyoto University study. Numbers appear on a grid, hide when you touch 1, and you touch the rest in order. Each round adds a number. Your score is the highest number of squares you managed before three strikes.' ),
-		array( 'What is a good chimp test score?', 'Most people score 7 to 9. Above 10 is good, and 14 or more is exceptional. Scores improve quickly with practice because you learn to chunk the positions.' ),
+		array( 'What is a good chimp test score?', 'As a rough guide, 7 to 9 is a typical span, 10 to 13 is good and 14 or more is very good. No study has published an average for the online version, so treat these as guide values. Scores improve quickly with practice because you learn to chunk the positions.' ),
+		array( 'Is 16 a good chimp test score?', 'Yes. 16 is more than twice the classic working memory span of about seven items, so it shows a working strategy such as chunking or tracing the path. It is a very good score.' ),
+		array( 'What is the average chimp test score?', 'There is no published average for this untimed online version, and Testnook does not collect chimp test scores. Working memory research puts a typical span near seven simple items, and most people land near that on their first games before practice lifts it.' ),
 		array( 'Can a chimpanzee really beat humans?', 'At short display times, yes. Ayumu remembered 9 numbers shown for 210 ms with about 80% accuracy; students did worse at that speed. With unlimited viewing time, as here, adults usually match him.' ),
 		array( 'Why do chimps have better working memory?', 'The leading theory is a trade-off: young chimpanzees keep a fast, photographic style of memory that humans partly lose as language and symbolic thinking develop. Human children show more of it than adults.' ),
 		array( 'Does the chimp test measure IQ?', 'No. It measures visuospatial working memory, one narrow ability. It correlates loosely with other cognitive scores but is not an intelligence test and not diagnostic of anything.' ),
 		array( 'Is my score saved?', 'Your best score is kept in this browser only. Nothing is sent to a server.' ),
 	),
+	'sources'        => array(
+		array( 'Inoue S, Matsuzawa T, "Working memory of numerals in chimpanzees", Current Biology, 2007', 'https://doi.org/10.1016/j.cub.2007.10.027' ),
+		array( 'Cook P, Wilson M, "Do young chimpanzees have extraordinary working memory?", Psychonomic Bulletin & Review, 2010', 'https://doi.org/10.3758/PBR.17.4.599' ),
+		array( 'Miller GA, "The magical number seven, plus or minus two", Psychological Review, 1956', 'https://doi.org/10.1037/h0043158' ),
+		array( 'Cowan N, "The magical number 4 in short-term memory", Behavioral and Brain Sciences, 2001', 'https://doi.org/10.1017/S0140525X01003922' ),
+	),
 	'related'        => array( 'visual-memory-test', 'sequence-memory-test', 'number-memory-test', 'verbal-memory-test', 'memory-game', 'reaction-time-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

@@ -59,6 +59,17 @@ return array(
 <p>Most browsers do not let websites read the sensor directly, for privacy, so the lux reading usually shows "Not exposed". That does not mean the phone lacks the sensor. The camera light meter and the auto-brightness check test the same thing from the outside: if the screen dims when covered and brightens in strong light, the sensor works. The camera meter shows relative brightness, compensated for exposure on phones whose camera reports exposure time and ISO; it is not a calibrated lux meter.</p>',
 	'extra'          => array(
 		array(
+			'Light sensor test on Android',
+			'<p>On an Android phone you can test the light sensor three ways, from quickest to most detailed:</p>
+<ol>
+<li><strong>The check on this page.</strong> Turn on Adaptive brightness (Settings &gt; Display), cover the top edge of the phone for 5 to 10 seconds and watch the screen dim, then shine a light on it and watch it brighten. The page gives a pass or fail.</li>
+<li><strong>The hidden test menu.</strong> On Samsung Galaxy phones, dial <code>*#0*#</code> in the Phone app and tap Sensor to see the light sensor value change as you cover it. On Xiaomi, Redmi and POCO, <code>*#*#6484#*#*</code> opens the CIT hardware test menu with a light sensor test. Other brands have their own menus or a diagnostics app.</li>
+<li><strong>A sensor app.</strong> Apps from the Play Store can read the raw lux value, which browsers keep hidden.</li>
+</ol>
+<p>If the value never changes in the test menu after cleaning the top of the screen and removing the case and protector, the sensor or its cable has failed. The light sensor usually shares a module with the call sensor, so check it with the <a href="/proximity-sensor-test/">proximity sensor test</a> too, and see every sensor at once on the <a href="/phone-sensor-test/">phone sensor test</a>.</p>',
+			'android',
+		),
+		array(
 			'Where the light sensor is',
 			'<p>The sensor sits on the front of the phone, usually next to the front camera or the earpiece. On phones with a notch or a hole-punch camera it is often hidden under the display or in the notch, so a dark screen protector, a thick case lip or a dirty corner of the screen can block it. If auto-brightness reacts only when you cover a particular spot, that spot is the sensor.</p>',
 			'where',
@@ -79,10 +90,11 @@ return array(
 		array( 'How do I test my phone\'s light sensor?', 'Turn auto-brightness on, cover the top of the phone for 5 seconds and see if the screen dims, then shine a light on it and see if it brightens. The check on this page walks you through it and gives a verdict.' ),
 		array( 'Why does it say the light sensor API is not exposed?', 'Most browsers keep the light sensor away from websites because it can leak information. Your phone still has the sensor; use the camera meter and the auto-brightness check instead.' ),
 		array( 'Is the camera light meter accurate?', 'It shows how bright the scene looks to the camera. It reacts like a light sensor, which is enough to test, but it is not calibrated in lux, so do not use it for photography or workplace light measurements.' ),
+		array( 'How do I test the light sensor on Android?', 'Turn on Adaptive brightness, cover the top of the phone for 5 to 10 seconds and check that the screen dims, then shine a light on it. For the raw value, Samsung phones show it after dialing *#0*# and tapping Sensor, and Xiaomi phones in the *#*#6484#*#* test menu.' ),
 		array( 'Does the light sensor test work on iPhone?', 'The camera meter and the auto-brightness check work in Safari. Safari does not expose the light sensor reading itself.' ),
 		array( 'Is the light sensor the same as the proximity sensor?', 'They often sit together near the earpiece, but they do different jobs: the light sensor measures brightness, the proximity sensor detects your ear during calls. Test the second with the <a href="/proximity-sensor-test/">proximity sensor test</a>.' ),
 		array( 'Is the camera image saved?', 'No. The page reads the average brightness of each frame in your browser. No image is stored or uploaded.' ),
 	),
 	'related'        => array( 'proximity-sensor-test', 'phone-sensor-test', 'torch-test', 'camera-test', 'dead-pixel-test', 'display-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

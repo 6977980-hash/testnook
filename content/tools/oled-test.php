@@ -51,6 +51,19 @@ return array(
 <p>Near-black mura at very low levels is common on phones and TVs and not usually covered by warranty. Burn-in that you can see in normal apps or video is a fault worth reporting.</p>',
 	'extra'          => array(
 		array(
+			'OLED mura test: what mura is and how to spot it',
+			'<p><strong>Mura</strong> is a Japanese word for unevenness. On an OLED it means that pixels which should show the same dark gray glow slightly differently, because each pixel\'s driver behaves a little differently at its lowest light levels. It is a manufacturing variation, not damage, and it is most visible in near-black scenes in a dark room.</p>
+<ol>
+<li>Turn off the room lights and set the screen brightness to about 50%. Turn off auto brightness and any eye comfort mode.</li>
+<li>Start the full-screen test and step to the <strong>5% gray</strong> and <strong>near-black</strong> patterns. These show mura best.</li>
+<li>Look for vertical or horizontal bands, cloudy blotches, a checkerboard or a "dirty screen" look, and for green or magenta patches in the dark gray.</li>
+<li>Step on to <strong>20% gray</strong>. Mura that fades here is mild and typical. Mura that is still clear at 20% gray, or that you notice in normal films and games, is stronger than usual.</li>
+<li>Compare with a photo only as a last resort: phone cameras exaggerate mura, so judge with your eyes.</li>
+</ol>
+<p>Mild near-black mura is common on OLED phones, TVs and monitors and is not usually covered by warranty. If it is strong enough to see in everyday content on a new device, it is reasonable to ask for an exchange within the return period.</p>',
+			'mura',
+		),
+		array(
 			'Burn-in vs image retention',
 			'<p><strong>Image retention</strong> is temporary: a faint ghost of something that was on screen for a while, which fades after a few minutes of different content. <strong>Burn-in</strong> is permanent: the pixels in that area have aged more than their neighbors and are now dimmer. If the shape is still there after an hour of video, it is burn-in. Our <a href="/burn-in-test/">burn-in test</a> has a timed color cycle that helps clear retention, and the <a href="/grey-screen/">gray screen</a> lets you check at different shades.</p>',
 			'burn-in-vs-retention',
@@ -70,10 +83,12 @@ return array(
 		array( 'How do I test an OLED screen?', 'Open the patterns full screen in a dim room and check true black, the near-black grays for mura, the gray, white and blue screens for burn-in, and the gradients for banding.' ),
 		array( 'How can I tell if my phone has burn-in?', 'Open the 50% gray and white patterns at full brightness and look where the status bar, navigation bar and keyboard sit. Faint shapes there that stay after watching a video for a while are burn-in.' ),
 		array( 'What is OLED mura?', 'Mura is uneven brightness. On OLED it shows mostly in very dark grays as blotches, bands or a dirty-screen look, because each pixel behaves slightly differently at its lowest light levels.' ),
+		array( 'How do I run an OLED mura test?', 'In a dark room at about 50% brightness, open the 5% gray and near-black patterns full screen and look for bands, blotches or green and magenta patches. Then check the 20% gray pattern: mura that disappears there is mild and common.' ),
+		array( 'Is OLED mura normal?', 'Some near-black mura is normal on OLED, because each pixel varies slightly at its lowest light levels. It is a concern only when you can see it in normal content, such as dark film scenes or a dark app theme.' ),
 		array( 'Can this test cause burn-in?', 'No. Burn-in takes hundreds of hours of the same static image. A few minutes of test patterns has no lasting effect.' ),
 		array( 'Is black supposed to look completely off on OLED?', 'Yes. OLED pixels switch off fully for black, so in a dark room a black screen looks like the device is off. If it glows, the screen is an LCD or the content is not pure black.' ),
 		array( 'Does this work on Samsung AMOLED and iPhone OLED?', 'Yes. It works on every OLED and AMOLED phone, including Samsung Galaxy, iPhone X and later, Pixel and OnePlus, and on OLED TVs, laptops and monitors.' ),
 	),
 	'related'        => array( 'burn-in-test', 'black-screen', 'grey-screen', 'dead-pixel-test', 'lcd-test', 'monitor-test', 'display-test', 'stuck-pixel-fixer' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

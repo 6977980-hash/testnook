@@ -59,6 +59,19 @@ return array(
 <p>A result a degree or two away from these numbers is usually a wrong distance, a missing calibration, a wandering eye or a late press. Repeat the test once or twice and take the average. The <strong>Classic</strong> mode shows the textbook picture: a dot placed at 15.5 degrees that vanishes when you are at the right distance. <strong>Fill-in</strong> shows a line with a gap at the blind spot that looks unbroken, because the brain fills the hole with what surrounds it.</p>',
 	'extra'          => array(
 		array(
+			'Find your blind spot with paper or on screen',
+			'<p>You can find the blind spot in either eye in under a minute, with the test above or with a sheet of paper:</p>
+<ol>
+<li><strong>Cover one eye.</strong> To find the blind spot in your right eye, close or cover your left eye. For the left eye, do the opposite.</li>
+<li><strong>Look at a fixed point.</strong> Stare at the black cross on the screen (or an X drawn on paper) with the open eye, and keep looking at it the whole time.</li>
+<li><strong>Put a target to the side.</strong> The red dot sits to the ear side of the cross. On paper, draw a dot about 8 cm to the right of the X for the right eye.</li>
+<li><strong>Change the distance.</strong> Move your head slowly towards or away from the screen or paper, about 30 cm away for the paper version. At one distance the dot vanishes completely while you still look at the cross. That is your blind spot.</li>
+<li><strong>Measure it.</strong> The paper method only shows that the blind spot exists. The test on this page goes further: it moves the dot for you and records where it disappears and comes back, in degrees.</li>
+</ol>
+<p>If the dot never vanishes, you are probably following it with your eye. Look only at the cross, and let the dot sit at the edge of your vision.</p>',
+			'find-steps',
+		),
+		array(
 			'Why we have a blind spot',
 			'<p>The light-sensitive cells of the retina sit behind a layer of nerve fibers. All those fibers leave the eye together through one hole, the optic disc, to form the optic nerve, and there is no room for rods or cones there. The disc is about 1.5 mm across and lies about 15 degrees to the nose side of the center of the retina, so in what you see the blind spot falls about 15 degrees to the ear side.</p>
 <p>You never notice it for two reasons. With both eyes open, each eye covers the other\'s blind spot. And with one eye closed, the brain fills the gap with the color and pattern around it, which is why the fill-in demo looks like an unbroken line. The French physicist Edme Mariotte first described the blind spot in 1660.</p>',
@@ -76,6 +89,7 @@ return array(
 		array( 'My angles look too big or too small', 'Calibrate the screen with a bank card, keep the browser zoom at 100%, and measure the distance to your eye with a tape.' ),
 	),
 	'faq'            => array(
+		array( 'How do I find the blind spot in my eye?', 'Cover your left eye, look at a cross with your right eye, and move a dot slowly outwards to the right, or move your head towards the screen. The dot vanishes about 15 degrees from the cross. Repeat with the right eye covered, with the dot on the left.' ),
 		array( 'Does everyone have a blind spot?', 'Yes. Every healthy eye has one, where the optic nerve leaves the eye. It is normal and not a sign of disease.' ),
 		array( 'Why can\'t I see my blind spot normally?', 'The other eye covers it, and the brain fills in the missing patch with the surrounding color and pattern.' ),
 		array( 'Where is the blind spot?', 'About 15 degrees from the center of vision, towards the ear, and slightly below the horizontal.' ),
@@ -83,7 +97,11 @@ return array(
 		array( 'Can the blind spot get bigger?', 'It can, for example with glaucoma or swelling of the optic nerve. A larger blind spot needs a proper visual field test to measure it.' ),
 		array( 'Is the blind spot the same in both eyes?', 'Yes, it is a mirror image: to the right of where you look for the right eye and to the left for the left eye.' ),
 	),
+	'sources'        => array(
+		array( 'Armaly MF, "The size and location of the normal blind spot", Archives of Ophthalmology, 1969', 'https://doi.org/10.1001/archopht.1969.00990010194009' ),
+		array( 'Hanover College, Interactive Sensation Laboratory Exercises: The Blind Spot', 'https://isle.hanover.edu/Ch03Eye/Ch03BlindSpot.html' ),
+	),
 	'disclaimer'     => 'Medical disclaimer: this blind spot test is a demonstration for information only. It is not a visual field test and cannot detect glaucoma, retinal disease or other eye conditions. If you notice gaps, shadows or loss in your vision, see an optometrist or eye doctor straight away.',
 	'related'        => array( 'eye-test', 'astigmatism-test', 'color-vision-test', 'red-green-color-blind-test', 'online-ruler', 'reaction-time-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

@@ -60,7 +60,8 @@ return array(
 <li><strong>Flash and vibration:</strong> the <a href="/torch-test/">torch test</a> and the <a href="/vibration-test/">vibration test</a> check both in seconds.</li>
 <li><strong>Face ID or fingerprint:</strong> set it up as a test. Failure often means past water damage or a bad repair.</li>
 <li><strong>Buttons and ports:</strong> press every button, flip the silent switch, plug in a charger and a cable to check the port is firm and charging starts.</li>
-<li><strong>Wi-Fi, Bluetooth and GPS:</strong> connect to Wi-Fi, pair headphones if you have them, and open a map to see the location settle.</li>
+<li><strong>Wi-Fi, Bluetooth and GPS:</strong> connect to Wi-Fi, pair headphones if you have them, and run the <a href="/gps-test/">GPS test</a> outside to see the location settle under 15 m.</li>
+<li><strong>Light and proximity sensors:</strong> the <a href="/light-sensor-test/">light sensor test</a> checks auto-brightness and the <a href="/proximity-sensor-test/">proximity sensor test</a> checks that the screen turns off during calls. Both often break after a cheap screen repair.</li>
 </ul>',
 			'sound-camera',
 		),

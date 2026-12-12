@@ -89,6 +89,7 @@ return array(
 		array( 'My result is worse than at the optician', 'Screen glare, low brightness, a dirty screen, tired eyes or the wrong distance all lower the score. Test in a well lit room with the screen at full brightness.' ),
 	),
 	'faq'            => array(
+		array( 'Does this eye test check for a blind spot?', 'No. It measures sharpness (visual acuity). Every eye has a normal blind spot where the optic nerve leaves it, and the <a href="/blind-spot-test/">blind spot test</a> shows you how to find yours and measures it in degrees.' ),
 		array( 'Is an online eye test accurate?', 'With the screen calibrated and the distance measured, the letter sizes are correct and the score is a fair estimate of your acuity. It is still not a replacement for an eye examination, which checks much more than sharpness.' ),
 		array( 'What does 20/20 vision mean?', 'It means you can read at 20 feet (6 m) what a person with normal vision reads at 20 feet. 20/40 means you need to be at 20 feet to read what a normal eye reads from 40 feet.' ),
 		array( 'Can I get a glasses prescription from this test?', 'No. A prescription needs a refraction by an optometrist or eye doctor. This test tells you whether your vision is sharp, not which lenses would fix it.' ),

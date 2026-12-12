@@ -3,16 +3,16 @@ defined( 'ABSPATH' ) || exit;
 return array(
 	'title'       => 'What Is a Good Chimp Test Score?',
 	'seo_title'   => 'What Is a Good Chimp Test Score? Average and How to Improve',
-	'description' => 'What counts as a good chimp test score, the average for people, how Ayumu the chimpanzee compares, what the test measures and how to remember more numbers.',
-	'blurb'       => 'Average chimp test scores, how people compare with Ayumu the chimp and how to score higher.',
+	'description' => 'What counts as a good chimp test score, typical scores for people, how Ayumu the chimpanzee compares, what the test measures and how to remember more numbers.',
+	'blurb'       => 'Typical chimp test scores, how people compare with Ayumu the chimp and how to score higher.',
 	'hub'         => 'memory-test',
 	'tool'        => 'chimp-test',
 	'tools'       => array( 'visual-memory-test', 'sequence-memory-test', 'number-memory-test' ),
 	'published'   => '2026-10-29',
-	'updated'     => '2026-10-29',
-	'intro'       => 'The chimp test shows numbers on a grid, hides them when you click the first one, and asks you to click the rest in order from memory. Most people reach 7 to 9 numbers. Here is what each score means, where the test comes from, and the techniques that push you past 10.',
+	'updated'     => '2026-12-12',
+	'intro'       => 'The chimp test shows numbers on a grid, hides them when you click the first one, and asks you to click the rest in order from memory. As a rough guide, 7 to 9 numbers is a typical span. Here is what each score means, where the test comes from, and the techniques that push you past 10.',
 	'summary'     => array(
-		'Most people score <strong>7 to 9</strong>, the classic working memory span. Under 7 is below average and usually improves with a few rounds.',
+		'A typical score is about <strong>7 to 9</strong>, near the classic working memory span of about seven items. No study has published an average for the online version, so these are guide values. Under 7 is common on a first try and usually improves with a few rounds.',
 		'<strong>10 to 13</strong> is above average and means you are using a strategy such as chunking or tracing a path. <strong>14 or more</strong> is exceptional.',
 		'The test is named after <strong>Ayumu</strong>, a young chimpanzee in Kyoto who could remember 9 numbers flashed for a fraction of a second, faster than the students tested against him.',
 		'Remember the <strong>shape of the path</strong>, not the numbers, and group squares into chunks of three or four.',
@@ -28,14 +28,15 @@ return array(
 		array(
 			'Chimp test scores and what they mean',
 			'<div class="table-scroll"><table>
-<thead><tr><th>Score</th><th>Rating</th><th>What it means</th></tr></thead>
+<thead><tr><th>Score</th><th>Rating (rough guide)</th><th>What it means</th></tr></thead>
 <tbody>
-<tr><td>Under 7</td><td>Below average</td><td>Common on a first try. Most people pass 7 after a few rounds.</td></tr>
-<tr><td>7 to 9</td><td>Average</td><td>The classic "seven plus or minus two" span of working memory.</td></tr>
-<tr><td>10 to 13</td><td>Above average</td><td>You are chunking positions or tracing a path through them.</td></tr>
+<tr><td>Under 7</td><td>Getting started</td><td>Common on a first try. Most people pass 7 after a few rounds.</td></tr>
+<tr><td>7 to 9</td><td>Typical</td><td>The classic "seven plus or minus two" span of working memory.</td></tr>
+<tr><td>10 to 13</td><td>Good</td><td>You are chunking positions or tracing a path through them.</td></tr>
 <tr><td>14 to 20</td><td>Exceptional</td><td>Usually after a lot of practice with a fixed strategy.</td></tr>
 <tr><td>Over 20</td><td>Rare</td><td>Memory sport level. Few people get here.</td></tr>
 </tbody></table></div>
+<p>The bands are a guide built on working memory research (about seven simple items, or about four chunks), not a measured average: no study has published one for this untimed online test, and Testnook does not collect chimp test scores. A score of <strong>16</strong>, for example, is more than twice the classic span and a very good result.</p>
 <p>Scores move a lot in your first ten games, often by 3 or 4 numbers, because you discover a method. Compare yourself after a few sessions, not on the first try. Tiredness, distractions and a small phone screen all lower scores by a number or two.</p>',
 			'scores',
 		),
@@ -66,8 +67,9 @@ return array(
 		),
 	),
 	'faq'         => array(
-		array( 'What is the average chimp test score?', 'Most people score between 7 and 9 after a few tries. First attempts are often a little lower.' ),
-		array( 'Is 10 a good chimp test score?', 'Yes. 10 is above average and usually means you are using a strategy such as chunking or tracing the path.' ),
+		array( 'What is the average chimp test score?', 'No study has published an average for the online chimp test. Working memory research puts a typical span near seven simple items, so 7 to 9 is a fair guide for a typical score after a few tries.' ),
+		array( 'Is 16 a good chimp test score?', 'Yes. 16 is more than twice the classic working memory span of about seven items and shows a working strategy such as chunking. It is a very good score.' ),
+		array( 'Is 10 a good chimp test score?', 'Yes. 10 is a good score and usually means you are using a strategy such as chunking or tracing the path.' ),
 		array( 'Can a chimp really beat a human at memory?', 'On the fast version, where numbers show for a fraction of a second, Ayumu beat the students tested in 2007. With long practice, people can reach similar levels, and on the untimed online version most humans do well.' ),
 		array( 'Is the chimp test an IQ test?', 'No. It measures short-term visual and sequence memory on one task. It is not an intelligence test or a medical test.' ),
 		array( 'Why do I always fail at the same level?', 'You have reached the limit of the method you use. Switch to chunking the squares into shapes, or rehearse the path before the first click, and the limit usually moves up.' ),
@@ -75,5 +77,7 @@ return array(
 	),
 	'sources'     => array(
 		array( 'Inoue S, Matsuzawa T, "Working memory of numerals in chimpanzees", Current Biology, 2007', 'https://doi.org/10.1016/j.cub.2007.10.027' ),
+		array( 'Miller GA, "The magical number seven, plus or minus two", Psychological Review, 1956', 'https://doi.org/10.1037/h0043158' ),
+		array( 'Cowan N, "The magical number 4 in short-term memory", Behavioral and Brain Sciences, 2001', 'https://doi.org/10.1017/S0140525X01003922' ),
 	),
 );

@@ -55,6 +55,19 @@ return array(
 <p><strong>Source</strong> is a best guess: satellite fixes nearly always include an altitude and a tight radius, while Wi-Fi and cell fixes do not. <strong>Half within</strong> and <strong>95% within</strong> measure how far your fixes wander from their average while you stand still: a few meters is healthy; tens of meters outdoors means weak signal or a GPS problem. A first fix within 5 to 30 seconds outdoors is normal; minutes means the phone had to download satellite data from scratch.</p>',
 	'extra'          => array(
 		array(
+			'How to read your GPS test',
+			'<p>A browser GPS test reads the same position your maps app uses, through the standard Geolocation API. That API gives a web page a fixed set of numbers, and this page shows all of them:</p>
+<ul>
+<li><strong>Latitude and longitude</strong>, plus an <strong>accuracy</strong> radius in meters. This is the most useful number: under 15 m outdoors means the GPS works.</li>
+<li><strong>Altitude</strong>, when the fix includes one. Satellite fixes usually do; Wi-Fi and cell fixes usually do not.</li>
+<li><strong>Speed</strong> and <strong>heading</strong>, only while you move. Standing still they show nothing or zero, which is normal.</li>
+<li>A <strong>time stamp</strong> for each fix, from which the page works out the time to first fix and how often the position updates.</li>
+</ul>
+<p>What a website <strong>cannot</strong> see: the number of satellites in view, which systems they belong to (GPS, Galileo, GLONASS, BeiDou), or the signal strength of each one. Browsers do not expose those values, so any website that claims to show them is guessing. To see satellites and signal strength, use a GNSS status app on the phone itself, such as GPSTest on Android. On iPhone, no app can show them either, because iOS does not give the raw satellite data to apps.</p>
+<p>So use this GPS tester to answer the practical questions: does the phone get a fix, how fast, how tight is the radius outdoors, and does the position stay put when you stand still. If all four look healthy, the GPS hardware is fine, and problems in one app are a setting or app issue.</p>',
+			'read-results',
+		),
+		array(
 			'Why accuracy is worse indoors and in cities',
 			'<p>GPS satellites are about 20,000 km away and their signal is very weak by the time it reaches you. Roofs and walls block it, and tall buildings reflect it, so the phone measures a longer path and puts you on the wrong side of the street. Phones combine GPS with Galileo, GLONASS and BeiDou satellites and with Wi-Fi networks to help, which is why the accuracy improves as you move into the open. Tips in <a href="/how-to-improve-gps-accuracy/">how to improve GPS accuracy</a>.</p>',
 			'indoors',
@@ -77,8 +90,13 @@ return array(
 		array( 'Why is my laptop location so inaccurate?', 'Laptops usually have no GPS. Their position comes from nearby Wi-Fi networks or the IP address, which is accurate to tens of meters at best and sometimes only to the city.' ),
 		array( 'What is time to first fix?', 'How long the phone took from the start of the test to its first position. It includes the time it took you to tap Allow. A few seconds is normal when GPS was used recently.' ),
 		array( 'Does this test use mobile data?', 'The test itself uses none. The phone may use a little data to download satellite information, which makes the first fix faster.' ),
+		array( 'Can a GPS test website show satellites and signal strength?', 'No. Browsers give websites only the position, accuracy, altitude, speed and heading, not the satellites or their signal strength. A GNSS status app on Android shows those. The accuracy radius and how much the position wanders are the best signal check a website can do.' ),
+		array( 'What is a good GPS accuracy on a phone?', 'Outdoors with a clear sky, 3 to 10 meters is normal for a modern phone, and under 15 meters is fine for directions. Indoors, 20 to 50 meters or more is common, because the signal is blocked and the phone falls back on Wi-Fi.' ),
 		array( 'Is my location saved or shared?', 'No. Your position is shown only in your browser and is never sent to Testnook. Nothing is stored after you close the page.' ),
 	),
+	'sources'        => array(
+		array( 'W3C, Geolocation API (the data a browser gives a website)', 'https://www.w3.org/TR/geolocation/' ),
+	),
 	'related'        => array( 'compass-test', 'phone-sensor-test', 'device-info', 'what-phone-do-i-have', 'battery-health-test', 'accelerometer-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

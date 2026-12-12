@@ -3,8 +3,8 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'        => 'Hearing Frequency Test',
-	'seo_title'    => 'Frequency Test: Highest Pitch You Can Hear (8-20 kHz)',
-	'description'  => 'Free online frequency hearing test: tones from 8 to 20 kHz find the highest pitch you can hear, per ear, with silent catch trials. Compare your result by age.',
+	'seo_title'    => 'Frequency Test: What Is the Highest Hz You Can Hear?',
+	'description'  => 'Free online frequency test with headphones. Tones from 8 to 20 kHz find the highest frequency you can hear, in each ear, in about 2 minutes. Compare by age.',
 	'intro'        => 'Find the highest frequency you can hear. Put on headphones, set a low volume and start: a tone plays at 8 kHz and rises in steps. Press "I can hear it" every time you hear the tone. Some checks are silent on purpose, and a short replay at the end confirms your upper hearing limit, for both ears or each ear on its own.',
 	'device'       => 'any',
 	'ads'          => 'standard',
@@ -93,6 +93,11 @@ return array(
 			'<p>Human hearing is usually quoted as 20 Hz to 20 kHz, but 20 kHz is only reachable by young ears. Many adults are surprised to stop hearing anything above 15 or 16 kHz: the high tones are simply gone, and because music and speech have little energy up there, nothing in daily life reveals it. The 17 kHz "mosquito" ringtone and shop deterrents rely on this: teenagers hear it, most adults do not. If you want to see where your limit sits step by step, use the 500 Hz step size and test one ear at a time.</p>',
 			'range',
 		),
+		array(
+			'Frequency test for low tones and for your equipment',
+			'<p>This page tests the top of your hearing range, because that is where hearing changes with age. The bottom of the range, around 20 Hz, barely changes, and what you hear there depends far more on your speakers or headphones than on your ears. To check low frequencies, play 20 to 200 Hz tones on the <a href="/bass-test/">bass test</a>. To play any single frequency from 1 Hz to 22 kHz, or sweep through the whole range, use the <a href="/tone-generator/">tone generator</a>. If one side sounds quieter in every test, the <a href="/headphone-test/">headphone left and right test</a> tells you whether the headphones or your ears are the cause.</p>',
+			'low-and-equipment',
+		),
 	),
 	'fixes'        => array(
 		array( 'I hear nothing, even at 8 kHz', 'Check the system volume and that the browser is not muted. Tap the 8 k button to hear a test tone. Pure tones above 8 kHz are quiet on small speakers, so use headphones.' ),
@@ -101,14 +106,16 @@ return array(
 		array( 'I hear a click or buzz but no tone', 'Some earphones and Bluetooth links distort at high frequencies and produce artifacts. Lower the volume. If you only hear a click when each tone starts, the tone itself is above your range.' ),
 	),
 	'faq'          => array(
+		array( 'What is a frequency test?', 'A frequency test plays pure tones at known pitches, measured in hertz (Hz), to find which ones you can hear. This one starts at 8,000 Hz (8 kHz) and rises to 20,000 Hz, so the last tone you hear is the upper limit of your hearing range.' ),
 		array( 'How does the hearing frequency test work?', 'A pure tone plays at 8 kHz and rises 1 kHz at a time. You press a button while you can hear it. About one check in five is silent, to catch presses out of habit, and at the end the top tone and the step below are replayed: the highest tone you hear again is your upper limit.' ),
 		array( 'What is a normal hearing range?', '20 Hz to 20 kHz for young ears. The top drops with age: about 17 kHz in your 20s, 15 kHz in your 30s and 12 kHz in your 40s.' ),
 		array( 'Is this an accurate hearing test?', 'It finds your highest audible frequency at the volume you set. It does not measure how quiet a sound you can hear, which is what a medical audiogram does.' ),
 		array( 'Do I need headphones?', 'Yes for a fair result. Speakers, especially on phones and laptops, often cannot play tones above 15 kHz.' ),
 		array( 'Why can I not hear 17 kHz?', 'Most adults past their mid-20s cannot. The hair cells for the highest frequencies wear out first, which is normal.' ),
+		array( 'What frequency should I be able to hear at my age?', 'Roughly 17 to 18 kHz in your 20s, 15 to 16 kHz in your 30s, 12 to 14 kHz in your 40s and 10 to 11 kHz in your 50s. These are approximate bands from the published age trends listed under Sources, and people vary a lot.' ),
 		array( 'Is the test safe for my ears?', 'Yes at a low volume, which is why it starts at 15% and plays short tones. Do not turn the volume up to chase a higher result.' ),
 	),
 	'disclaimer'   => 'This hearing frequency test is for information and equipment checking only. It is not a medical test and cannot diagnose hearing loss. Keep the volume low, and if you have ringing, pain, sudden hearing loss or a large difference between your ears, see a doctor or audiologist.',
 	'related'      => array( 'tone-generator', 'headphone-test', 'sound-test', 'speaker-cleaner', 'mic-test', 'refresh-rate-test' ),
-	'updated'      => '2026-11-27',
+	'updated'      => '2026-12-12',
 );

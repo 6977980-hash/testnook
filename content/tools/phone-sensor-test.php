@@ -75,6 +75,6 @@ return array(
 		array( 'Can this page fix a sensor?', 'No page can fix hardware. It shows whether each sensor works, and each full test lists the settings and calibration steps that fix the common software problems.' ),
 		array( 'Is any sensor data sent anywhere?', 'No. Every reading, including your location, stays in your browser.' ),
 	),
-	'related'        => array( 'gyroscope-test', 'accelerometer-test', 'compass-test', 'gps-test', 'device-info', 'what-phone-do-i-have' ),
+	'related'        => array( 'gyroscope-test', 'accelerometer-test', 'compass-test', 'gps-test', 'light-sensor-test', 'proximity-sensor-test', 'device-info', 'what-phone-do-i-have' ),
 	'updated'        => '2026-10-29',
 );

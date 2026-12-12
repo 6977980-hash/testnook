@@ -55,7 +55,8 @@ return array(
 <tr><td>Xiaomi, Redmi, POCO</td><td><code>*#*#6484#*#*</code> (CIT menu)</td><td>Proximity sensor test with near and far values</td></tr>
 <tr><td>Google Pixel</td><td>No public code</td><td>Use the call test</td></tr>
 <tr><td>iPhone</td><td>No code</td><td>Use the call test</td></tr>
-</tbody></table></div>',
+</tbody></table></div>
+<p>For a proximity sensor test on Android without a code, call your voicemail, cover the top edge of the phone with your hand and check that the screen goes off and comes back when you move the hand away. Do it once with the case and screen protector on and once without, to see if they block the sensor. The <a href="/phone-sensor-test/">phone sensor test</a> lists every other sensor your phone has, and the <a href="/light-sensor-test/">light sensor test</a> checks the auto-brightness sensor that usually sits beside it.</p>',
 			'codes',
 		),
 		array(
@@ -72,6 +73,7 @@ return array(
 	),
 	'faq'            => array(
 		array( 'How do I test my proximity sensor?', 'Make a call, hold the phone to your ear or cover the top edge with your hand, and check that the screen turns off; then move it away and check the screen comes back. The steps on this page give a verdict.' ),
+		array( 'How do I test the proximity sensor on Android?', 'Call your voicemail and cover the top edge of the phone: the screen should go off and come back when you uncover it. On Samsung, dial *#0*# and tap Sensor, and the screen turns green when the sensor is covered. On Xiaomi, Redmi and POCO, *#*#6484#*#* opens a test menu with a proximity check.' ),
 		array( 'Why does the live reading say "Not exposed"?', 'Browsers removed the proximity events years ago for privacy and battery reasons, and only a few test builds expose the newer sensor API. Your phone still has the sensor, and the call test checks it.' ),
 		array( 'Can a screen protector block the proximity sensor?', 'Yes, it is the most common cause. Thick, dark or privacy protectors and those with a dust cut-out in the wrong place block the infrared light. Peel the top back and test again.' ),
 		array( 'Where is the proximity sensor on my phone?', 'Near the earpiece at the top of the front, often beside the front camera. On thin-bezel phones it sits under the screen and is not visible.' ),
@@ -79,5 +81,5 @@ return array(
 		array( 'Is it the same as the light sensor?', 'No, though they often share a module. The light sensor sets the screen brightness; the proximity sensor detects your ear. A screen repair can break either.' ),
 	),
 	'related'        => array( 'light-sensor-test', 'touch-screen-test', 'phone-sensor-test', 'speaker-cleaner', 'what-phone-do-i-have', 'vibration-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

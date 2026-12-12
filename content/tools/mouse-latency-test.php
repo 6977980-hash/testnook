@@ -49,6 +49,21 @@ return array(
 <p>The monitor adds its own input lag (often 1-10 ms on gaming monitors, more on TVs outside game mode) plus pixel response time. Measuring the full chain needs a high-speed camera or a dedicated tool such as NVIDIA LDAT or Reflex Latency Analyzer. Our guide to <a href="/input-lag-vs-response-time/">input lag vs response time</a> explains the difference and why a browser cannot measure the monitor part.</p>',
 	'extra'          => array(
 		array(
+			'What affects mouse latency, and what this test can measure',
+			'<p>Mouse latency is the sum of several delays between your hand and the screen. A mouse latency test in the browser sees some of them directly and has to leave the rest out:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Step</th><th>What adds delay</th><th>Measured here?</th></tr></thead>
+<tbody>
+<tr><td>Inside the mouse</td><td>Sensor processing, click debounce, wireless link</td><td>No. Needs a camera or a dedicated latency tester.</td></tr>
+<tr><td>USB polling</td><td>How often the mouse reports: 125, 500, 1000 Hz or more</td><td>Yes, as the polling rate and interval.</td></tr>
+<tr><td>Operating system and browser</td><td>Driver, input queue, a busy browser tab</td><td>Yes, as the event delay.</td></tr>
+<tr><td>Waiting for a frame</td><td>The next refresh of the page, set by the refresh rate</td><td>Yes, as event to frame and frame time.</td></tr>
+<tr><td>Inside the monitor</td><td>Input lag of the display and pixel response time</td><td>No. A browser cannot see when light leaves the screen.</td></tr>
+</tbody></table></div>
+<p>The biggest levers are usually the refresh rate (16.7 ms per frame at 60 Hz against 6.9 ms at 144 Hz), the polling rate (8 ms between reports at 125 Hz against 1 ms at 1000 Hz) and a busy browser or PC. Bluetooth, power saving modes and USB hubs can add more. Change one thing at a time and compare the estimated browser latency before and after.</p>',
+			'what-affects',
+		),
+		array(
 			'Why the red dot lags behind the cursor',
 			'<p>Your operating system draws the mouse arrow as a "hardware cursor" on a separate layer, updated straight from the latest mouse report. Web pages, games and apps draw their content in frames, which then go through the browser\'s compositor and the display pipeline. That is why the red dot sits a little behind the arrow when you move fast, and why the gap shrinks on a higher refresh rate: each frame is shorter, so content waits less. Games that render their own cursor show the same effect, which is one reason high refresh rate monitors feel more responsive.</p>',
 			'why-lag',
@@ -65,6 +80,7 @@ return array(
 		array( 'Frame time says 60 Hz on a 144 Hz monitor', 'The monitor is running at 60 Hz. Set the refresh rate in the display settings, use DisplayPort or a fast HDMI cable, and check with the refresh rate test.' ),
 	),
 	'faq'            => array(
+		array( 'How do I test my mouse latency?', 'Open this page on the monitor you play on, move the mouse fast in circles inside the box for five seconds and read the estimated browser latency, then click the right box about 20 times for click-to-frame time. Change one setting, press Reset and compare.' ),
 		array( 'Can a website measure mouse latency?', 'Partly. It can measure the polling interval, how long the browser takes to handle each movement, and how long until the next frame. It cannot see the time inside the mouse or the monitor, which needs a high-speed camera.' ),
 		array( 'What is good mouse latency?', 'For the browser-side estimate, under 15 ms is excellent and typical of 144 Hz or faster monitors; 20-35 ms is normal at 60 Hz. Total end-to-end latency in fast games is usually 10-30 ms on a good setup.' ),
 		array( 'Does a higher polling rate reduce latency?', 'Yes, slightly. Going from 125 Hz to 1000 Hz cuts the average wait from about 4 ms to 0.5 ms and makes movement smoother. Above 1000 Hz the gain is under half a millisecond.' ),
@@ -73,5 +89,5 @@ return array(
 		array( 'Does the refresh rate matter more than the mouse?', 'Often yes. At 60 Hz the frame time alone is 16.7 ms, far more than the 1 ms polling interval of a gaming mouse. A higher refresh rate is the biggest latency improvement for most people.' ),
 	),
 	'related'        => array( 'mouse-polling-rate-test', 'refresh-rate-test', 'mouse-accuracy-test', 'mouse-tester', 'reaction-time-test', 'dpi-analyzer', 'fps-test', 'keyboard-ghosting-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-12',
 );

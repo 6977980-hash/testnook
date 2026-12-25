@@ -29,29 +29,56 @@
 	}
 
 	function grade(extra) {
-		if (extra === null || isNaN(extra)) { return '-'; }
 		return extra < 5 ? 'A+' : extra < 30 ? 'A' : extra < 60 ? 'B' : extra < 200 ? 'C' : extra < 400 ? 'D' : 'F';
+	}
+
+	// Bufferbloat grade from the loaded pings that exist, and in smaller type which direction it covers when one is missing.
+	function showBloat(r) {
+		var d = r.ldown !== null, u = r.lup !== null;
+		if (!d && !u) { set('st-grade', 'Not measured'); return; }
+		set('st-grade', grade(Math.max(d ? r.ldown : 0, u ? r.lup : 0) - r.ping));
+		if (d && u) { return; }
+		var note = document.createElement('small');
+		note.textContent = d ? ' (download only)' : ' (upload only)';
+		$('#st-grade').appendChild(note);
+	}
+
+	/* Verdicts: [state, text] from one set of conditions, so the icon and the words always agree.
+	   State: true = fine, false = not good enough, null = not measured. */
+	function callVerdict(r, noUp) {
+		if (noUp) { return [null, 'Upload not measured']; }
+		if (r.down < 3.5) { return [false, 'Download is low for HD calls']; }
+		if (r.up < 3) { return [false, 'Upload is low: your video may look blurry to others']; }
+		if (r.ping >= 150 || r.jitter >= 30) { return [false, 'Speed is fine, but ping or jitter may cause lag']; }
+		return [true, 'Yes, in HD'];
+	}
+	function gameVerdict(r, noUp) {
+		if (noUp) { return [null, 'Upload not measured']; }
+		if (r.down < 3) { return [false, 'Download is low: online games need about 3 Mbps']; }
+		if (r.up < 1) { return [false, 'Upload is low: online games need about 1 Mbps']; }
+		if (r.ping >= 100) { return [false, 'Ping is high: expect lag']; }
+		if (r.jitter >= 30) { return [false, 'Jitter is high: expect lag spikes']; }
+		if (r.ping < 30 && r.jitter < 10) { return [true, 'Yes, even competitive games']; }
+		if (r.ping < 60 && r.jitter < 20) { return [true, 'Yes']; }
+		return [true, 'Playable, but you may notice lag'];
 	}
 
 	function goodFor(r) {
 		var list = $('#st-good');
 		if (!list) { return; }
-		var ping = r.ping, jit = r.jitter, noUp = r.up === null || r.up === undefined;
+		var noUp = r.up === null || r.up === undefined;
 		var items = [
 			['Web browsing, email and music', r.down >= 1, r.down >= 1 ? 'Yes' : 'Slow: pages will take a while'],
 			['HD video (1080p) on one screen', r.down >= 5, r.down >= 5 ? 'Yes' : 'Needs about 5 Mbps'],
 			['4K streaming', r.down >= 25, r.down >= 25 ? (r.down >= 75 ? 'Yes, on several screens at once' : 'Yes, one stream') : 'Needs about 25 Mbps per stream'],
-			['Video calls (Zoom, Teams, Meet)', r.down >= 3.5 && r.up >= 3 && ping < 150 && jit < 30, r.up < 3 ? 'Upload is low: your video may look blurry to others' : ping >= 150 || jit >= 30 ? 'Speed is fine, but ping or jitter may cause lag' : r.down < 3.5 ? 'Download is low for HD calls' : 'Yes, in HD'],
-			['Online gaming', r.down >= 3 && r.up >= 1 && ping < 100 && jit < 30, ping < 30 && jit < 10 ? 'Yes, even competitive games' : ping < 60 && jit < 20 ? 'Yes' : ping < 100 ? 'Playable, but you may notice lag' : 'Ping is high: expect lag'],
-			['Working from home with big uploads', r.up >= 10, r.up >= 10 ? 'Yes' : 'Upload under 10 Mbps makes large uploads slow']
+			['Video calls (Zoom, Teams, Meet)'].concat(callVerdict(r, noUp)),
+			['Online gaming'].concat(gameVerdict(r, noUp)),
+			['Working from home with big uploads'].concat(noUp ? [null, 'Upload not measured'] : r.up >= 10 ? [true, 'Yes'] : [false, 'Upload under 10 Mbps makes large uploads slow'])
 		];
-		if (noUp) { // upload failed: do not judge what depends on it
-			[3, 5].forEach(function (k) { items[k][1] = null; items[k][2] = 'Upload not measured'; });
-		}
 		list.innerHTML = '';
 		items.forEach(function (it) {
 			var li = document.createElement('li'), b = document.createElement('strong'), s = document.createElement('span');
-			li.className = it[1] === null ? '' : it[1] ? 'st-ok' : 'st-no';
+			li.className = it[1] === null ? 'st-na' : it[1] ? 'st-ok' : 'st-no';
 			b.textContent = it[0];
 			s.textContent = it[2];
 			li.appendChild(b);
@@ -92,14 +119,15 @@
 	if (clearBtn) { clearBtn.addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} renderHist(); }); }
 
 	/* ---------- Run ---------- */
-	// Pings every 400 ms while a transfer runs, for latency under load.
+	/* Pings every 400 ms while a transfer runs, for latency under load. A lost ping counts as 3000 ms, so a line that
+	   loses many of them grades worse; when every ping failed there is no latency to report (null). */
 	function loadedPinger() {
-		var list = [], on = true;
+		var list = [], ok = 0, on = true;
 		(function loop() {
 			if (!on) { return; }
-			N.ping(3000).then(function (v) { list.push(v === null ? 3000 : v); if (on) { setTimeout(loop, 400); } });
+			N.ping(3000).then(function (v) { list.push(v === null ? 3000 : v); if (v !== null) { ok++; } if (on) { setTimeout(loop, 400); } });
 		}());
-		return function () { on = false; var s = N.stats(list); return s ? s.median : null; };
+		return function () { on = false; return ok ? N.stats(list).median : null; };
 	}
 
 	function reset() {
@@ -161,7 +189,7 @@
 				r.down = d.mbps;
 				used += d.bytes;
 				set('st-down', N.fmtMbps(d.mbps) + ' Mbps');
-				set('st-ldown', N.fmtMs(r.ldown));
+				set('st-ldown', r.ldown === null ? 'Not measured' : N.fmtMs(r.ldown));
 			}, function (e) { stop(); throw e; });
 		}).then(function () {
 			U.status(statusEl, 'Measuring upload speed...', '');
@@ -171,7 +199,7 @@
 				r.up = u.mbps;
 				used += u.bytes;
 				set('st-up', N.fmtMbps(u.mbps) + ' Mbps');
-				set('st-lup', N.fmtMs(r.lup));
+				set('st-lup', r.lup === null ? 'Not measured' : N.fmtMs(r.lup));
 			}, function (e) {
 				stop();
 				if (c.signal.aborted || (e && e.message === 'stopped')) { throw e; }
@@ -179,14 +207,14 @@
 				r.up = r.lup = null;
 				r.upErr = e && e.message && e.message !== 'blocked' ? e.message : 'the upload requests were blocked';
 				set('st-up', 'Not measured');
+				set('st-lup', 'Not measured');
 			});
 		}).then(function () {
 			if (c !== ctrl) { return; }
 			running = false;
 			startBtn.textContent = 'Test again';
-			var extra = Math.max(r.ldown || 0, r.lup || 0) - r.ping;
 			var upMsg = r.upErr ? 'upload could not be measured (' + r.upErr + '; an ad blocker or a firewall may block uploads to speed.cloudflare.com)' : N.fmtMbps(r.up) + ' Mbps up';
-			set('st-grade', grade(extra));
+			showBloat(r);
 			set('st-data', N.fmtBytes(used));
 			show(r.down, 'Download (Mbps)', 1);
 			goodFor(r);

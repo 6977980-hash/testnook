@@ -43,6 +43,7 @@
 .st-good li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 8px; font-size: .92rem; }
 .st-good li::before { content: "\2713"; grid-row: span 2; font-weight: 800; color: var(--ok); }
 .st-good li.st-no::before { content: "\2715"; color: var(--bad); }
+.st-good li.st-na::before { content: "\2013"; color: var(--muted); }
 .st-good span { color: var(--muted); }
 
 /* Ping test */
@@ -77,5 +78,6 @@
 .gl-raw code { flex: 1 1 240px; min-width: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); font-size: .85rem; overflow-wrap: anywhere; user-select: all; }
 .dn-barcol { width: 40%; }
 .sy-stats4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sy-stats4 .stat-value small { font-size: .85rem; font-weight: 600; }
 @media (max-width: 560px) { .sy-stats4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .st-hist td { white-space: nowrap; }

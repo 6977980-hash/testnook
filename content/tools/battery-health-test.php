@@ -42,7 +42,7 @@ return array(
 	'howto'          => array(
 		'Open the page in Chrome or Edge on a laptop, or Chrome on an Android phone. The level and charging state appear at the top. Safari, iPhone and Firefox do not share battery data, so use the system checks below there.',
 		'For the drain test, charge to at least 50%, unplug the charger, close heavy apps and set the screen brightness you normally use.',
-		'Press <strong>Start drain test</strong> and keep this tab open with the screen on. The page keeps the screen awake where the browser allows it.',
+		'Press <strong>Start drain test</strong> and keep this tab open with the screen on. The page keeps the screen awake where the browser allows it. Connecting the charger ends the test.',
 		'After the battery drops 2-3%, the page shows the drain rate in percent per hour and how long a full charge would last at that rate. Run it for 30 minutes or more for a steady figure.',
 		'For the real health percentage, read the design and full charge capacity from your system report (see below) and enter them in the calculator.',
 	),
@@ -90,5 +90,5 @@ return array(
 		array( 'Does the drain test damage the battery?', 'No. It only measures normal use with the screen on. Discharging from 100% to 50% is a normal part of using the device.' ),
 	),
 	'related'        => array( 'device-info', 'what-phone-do-i-have', 'vibration-test', 'torch-test', 'touch-screen-test', 'speaker-cleaner', 'camera-test', 'screen-resolution' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

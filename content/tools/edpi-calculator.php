@@ -32,6 +32,9 @@ $tn_edpi_options = function ( $selected ) use ( $tn_edpi_games ) {
  * the same numbers with the same formatting (en-US, trailing zeros dropped).
  */
 $tn_edpi_fmt  = function ( $n, $d ) {
+	if ( $n > 0 && $n < 1 ) { // 3 significant digits for small numbers
+		$d = max( $d, 2 - (int) floor( log10( $n ) ) );
+	}
 	$s = number_format( $n, $d, '.', ',' );
 	return false !== strpos( $s, '.' ) ? rtrim( rtrim( $s, '0' ), '.' ) : $s;
 };
@@ -68,7 +71,7 @@ return array(
 	'tool'           => '<div class="tool-stage si-stage ed-stage">
 	<div class="si-form">
 		<label>Mouse DPI<input type="number" id="ed-dpi" min="50" max="50000" step="any" value="800" inputmode="numeric"></label>
-		<label>In-game sensitivity<input type="number" id="ed-sens" min="0" step="any" value="0.5" inputmode="decimal"></label>
+		<label>In-game sensitivity<input type="number" id="ed-sens" min="0.0001" step="any" value="0.5" inputmode="decimal"></label>
 		<label>Game<select id="ed-from">' . $tn_edpi_options( 'valorant' ) . '</select></label>
 		<label class="ed-yaw" hidden>Yaw of that game (degrees per count)<input type="number" id="ed-yaw-from" min="0" step="any" placeholder="e.g. 0.022" inputmode="decimal"></label>
 	</div>

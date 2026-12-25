@@ -26,6 +26,15 @@
 		var name = best[0] === 21 ? '21:9 (ultrawide, really 64:27 or 43:18)' : best[0] + ':' + best[1];
 		return { name: name, exact: err < 0.012, ratio: r, q: best };
 	}
+	/* Exact ratio in the screen's own orientation, then the usual name when it differs: "4:5", "8:5 (16:10)",
+	   "683:384 (close to 16:9)". 21:9 is a looser sales name that covers 64:27, 43:18 and 12:5. */
+	function ratioLabel(w, h) {
+		var exact = reduced(w, h), q = nearestRatio(w, h).q, big = Math.max(w, h), small = Math.min(w, h);
+		var name = w < h ? q[1] + ':' + q[0] : q[0] + ':' + q[1], off = Math.abs(q[0] / q[1] - big / small) / (big / small);
+		if (name === exact) { return exact; }
+		if (q[0] * small === q[1] * big) { return exact + ' (' + name + ')'; }
+		return off < (q[0] === 21 ? 0.03 : 0.012) ? exact + ' (close to ' + name + ')' : exact;
+	}
 	var MAX_PX = 32768; // larger than any real screen or video frame
 
 	// Decimal places typed in a field (8.5 -> 1), so 8.5 x 11 can be reduced as 85 x 110.
@@ -161,6 +170,20 @@
 	var w1 = $('#ar-w1');
 	if (w1) {
 		var h1 = $('#ar-h1'), w2 = $('#ar-w2'), h2 = $('#ar-h2'), last = 'w2';
+		/* Works out one target side from the other (typed value x num / den). Returns an error text and leaves `to` empty when the typed value or
+		   the result is not a usable size. */
+		var arTarget = function (from, to, num, den, side, other, round) {
+			to.value = '';
+			if (from.value === '') { return ''; }
+			var v = parseFloat(from.value);
+			if (!(v > 0)) { return 'Enter a new ' + side + ' above 0.'; }
+			if (v > MAX_PX) { return 'Enter a new ' + side + ' up to ' + fmt(MAX_PX, 0) + '.'; }
+			var res = Number((v * num / den).toFixed(round ? 0 : 2));
+			if (res > MAX_PX) { return 'That ' + side + ' gives a ' + other + ' of ' + fmt(res, 2) + ', over the limit of ' + fmt(MAX_PX, 0) + '. Enter a smaller ' + side + '.'; }
+			if (!(res > 0)) { return 'That ' + side + ' gives a ' + other + ' that rounds to 0. Enter a larger ' + side + (round ? ' or turn off rounding.' : '.'); }
+			to.value = String(res);
+			return '';
+		};
 		var arCalc = function () {
 			var a = parseFloat(w1.value), b = parseFloat(h1.value), round = $('#ar-round').checked;
 			if (!(a > 0 && b > 0 && a <= MAX_PX && b <= MAX_PX)) {
@@ -168,12 +191,12 @@
 				$('#ar-near').textContent = a > MAX_PX || b > MAX_PX ? 'Enter a width and height up to ' + fmt(MAX_PX, 0) + '.' : 'Enter a width and a height above 0.';
 				$('#ar-preview-label').textContent = '';
 				$('#ar-sizes').innerHTML = '';
+				$('#ar-msg').textContent = '';
 				if (last === 'w2') { h2.value = ''; } else { w2.value = ''; }
 				return;
 			}
 			var r = a / b, nr = nearestRatio(a, b);
-			if (last === 'w2' && parseFloat(w2.value) > 0) { var hv = parseFloat(w2.value) / r; h2.value = round ? Math.round(hv) : fmt(hv, 2).replace(/,/g, ''); }
-			if (last === 'h2' && parseFloat(h2.value) > 0) { var wv = parseFloat(h2.value) * r; w2.value = round ? Math.round(wv) : fmt(wv, 2).replace(/,/g, ''); }
+			$('#ar-msg').textContent = last === 'w2' ? arTarget(w2, h2, b, a, 'width', 'height', round) : arTarget(h2, w2, a, b, 'height', 'width', round);
 			var dp = Math.max(places(w1), places(h1)), k = Math.pow(10, dp);
 			var isInt = dp <= 3 && Math.abs(a * k - Math.round(a * k)) < 1e-6 && Math.abs(b * k - Math.round(b * k)) < 1e-6;
 			var exact = isInt ? reduced(a * k, b * k) : '';
@@ -199,8 +222,8 @@
 		};
 		w1.addEventListener('input', arCalc);
 		h1.addEventListener('input', arCalc);
-		w2.addEventListener('input', function () { last = 'w2'; if (w2.value === '') { h2.value = ''; } arCalc(); });
-		h2.addEventListener('input', function () { last = 'h2'; if (h2.value === '') { w2.value = ''; } arCalc(); });
+		w2.addEventListener('input', function () { last = 'w2'; arCalc(); });
+		h2.addEventListener('input', function () { last = 'h2'; arCalc(); });
 		$('#ar-round').addEventListener('change', arCalc);
 		U.$$('[data-ar]', root).forEach(function (b) {
 			b.addEventListener('click', function () {
@@ -211,7 +234,7 @@
 			});
 		});
 		$('#ar-mine').addEventListener('click', function () { var s = read(); w1.value = s.pw; h1.value = s.ph; arCalc(); });
-		$('#ar-swap').addEventListener('click', function () { var t = w1.value; w1.value = h1.value; h1.value = t; t = w2.value; w2.value = h2.value; h2.value = t; arCalc(); });
+		$('#ar-swap').addEventListener('click', function () { var t = w1.value; w1.value = h1.value; h1.value = t; t = w2.value; w2.value = h2.value; h2.value = t; last = last === 'w2' ? 'h2' : 'w2'; arCalc(); });
 		arCalc();
 	}
 
@@ -221,12 +244,13 @@
 		var ppH = $('#pp-h'), ppD = $('#pp-d'), ppUnit = $('#pp-unit'), ppPrevUnit = ppUnit.value;
 		var D_MIN = 1, D_MAX = 200; // inches
 		var ppCalc = function () {
+			var whole = function (n) { return n >= 1 && n <= MAX_PX && n === Math.round(n); };
 			var w = parseFloat(ppW.value), h = parseFloat(ppH.value), d = parseFloat(ppD.value);
 			if (ppUnit.value === 'cm') { d /= 2.54; }
-			if (!(w > 0 && h > 0 && d > 0 && w <= MAX_PX && h <= MAX_PX && d >= D_MIN - 1e-9 && d <= D_MAX + 1e-9)) {
+			if (!(whole(w) && whole(h) && d >= D_MIN - 1e-9 && d <= D_MAX + 1e-9)) {
 				['pp-ppi', 'pp-ppcm', 'pp-pitch', 'pp-mp', 'pp-size', 'pp-ratio', 'pp-retina'].forEach(function (k) { set(k, '-'); });
 				var cm = ppUnit.value === 'cm';
-				set('pp-verdict', ppW.value === '' || ppH.value === '' || ppD.value === '' ? 'Enter the width, height and diagonal.' : 'Enter a width and height of 1 to ' + fmt(MAX_PX, 0) + ' pixels and a diagonal of ' + (cm ? fmt(D_MIN * 2.54, 2) + ' to ' + fmt(D_MAX * 2.54, 0) + ' cm' : D_MIN + ' to ' + D_MAX + ' inches') + '.');
+				set('pp-verdict', ppW.value === '' || ppH.value === '' || ppD.value === '' ? 'Enter the width, height and diagonal.' : 'Enter a width and height in whole pixels, 1 to ' + fmt(MAX_PX, 0) + ', and a diagonal of ' + (cm ? fmt(D_MIN * 2.54, 2) + ' to ' + fmt(D_MAX * 2.54, 0) + ' cm' : D_MIN + ' to ' + D_MAX + ' inches') + '.');
 				return;
 			}
 			var diagPx = Math.hypot(w, h), ppi = diagPx / d, wIn = w / ppi, hIn = h / ppi;
@@ -236,7 +260,7 @@
 			set('pp-pitch', fmt(25.4 / ppi, 3) + ' mm');
 			set('pp-mp', fmt(w * h / 1e6, 2) + ' MP (' + Math.round(w * h).toLocaleString('en-US') + ' px)');
 			set('pp-size', fmt(wIn * 2.54, 1) + ' x ' + fmt(hIn * 2.54, 1) + ' cm (' + fmt(wIn, 2) + ' x ' + fmt(hIn, 2) + ' in)');
-			set('pp-ratio', nearestRatio(w, h).name.split(' ')[0] + ' (' + reduced(w, h) + ')');
+			set('pp-ratio', ratioLabel(w, h));
 			set('pp-retina', fmt(retina * 2.54, 0) + ' cm (' + fmt(retina, 1) + ' in)');
 			set('pp-verdict', ppiVerdict(ppi, d, retina * 2.54));
 		};

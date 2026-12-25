@@ -50,13 +50,13 @@ return array(
 	'extra'          => array(
 		array(
 			'Arrangement tests and plate tests',
-			'<p>Plate tests like the Ishihara are fast and very good at finding red-green color blindness, but they say little about how strong it is and do not test blue-yellow vision. Arrangement tests ask you to sort colors instead. The Farnsworth D-15 (1947) is the best known: 15 caps around a hue circle, used by optometrists and in some job medicals to separate mild deficiencies from those that matter for the work. People with a strong red-green deficiency make the classic crossing patterns; most people with a mild one pass the D-15 but fail the plates.</p>
+			'<p>Plate tests like the Ishihara are fast and very good at finding red-green color blindness, but they say little about how strong it is and do not test blue-yellow vision. Arrangement tests ask you to sort colors instead. The Farnsworth D-15 (1947) is the best known: 15 caps around a hue circle, used by optometrists and in some job medicals to separate mild deficiencies from those that matter for the work. People with a strong red-green deficiency make the classic crossing patterns; many people with a mild one fail the plates but pass the D-15. In a study of 710 men with red-green color deficiency, about half passed it (46% to 60%, depending on how strictly it was scored).</p>
 <p>This online version uses its own evenly spaced colors rather than the original Munsell caps, and a screen is never as exact as real caps under a daylight lamp. It is a useful check at home, not a replacement for the real test.</p>',
 			'arrangement',
 		),
 		array(
 			'Blue-yellow (tritan) color deficiency',
-			'<p>Tritan defects affect the short-wavelength (blue) cones. Inherited tritan color blindness is rare, about 1 in 10,000 people, and affects men and women equally. Blue-yellow color vision is more often lost later in life, from cataract (the lens yellows with age), glaucoma, diabetic eye disease, some medicines or other conditions. If your result shows a tritan pattern, or your color vision has changed recently, see an eye doctor.</p>',
+			'<p>Tritan defects affect the short-wavelength (blue) cones. Inherited tritan color blindness is rare, fewer than 1 in 10,000 people, and affects men and women equally. Blue-yellow color vision is more often lost later in life, from cataract (the lens yellows with age), glaucoma, diabetic eye disease, some medicines or other conditions. If your result shows a tritan pattern, or your color vision has changed recently, see an eye doctor.</p>',
 			'tritan',
 		),
 	),
@@ -73,7 +73,12 @@ return array(
 		array( 'Can I pass this test and still be color blind?', 'Yes. Many people with mild red-green color weakness sort the standard caps correctly. Try the pale version and the red-green plate test as well.' ),
 		array( 'Can color vision change with age?', 'Yes. The lens of the eye slowly yellows, which mostly affects blues. A sudden or one-sided change in color vision should be checked by a doctor straight away.' ),
 	),
+	'sources'        => array(
+		array( 'Birch J, "Pass rates for the Farnsworth D15 colour vision test", Ophthalmic and Physiological Optics, 2008', 'https://doi.org/10.1111/j.1475-1313.2008.00566.x' ),
+		array( 'MedlinePlus Genetics (US National Library of Medicine): Color vision deficiency', 'https://medlineplus.gov/genetics/condition/color-vision-deficiency/' ),
+		array( 'National Eye Institute: Causes of Color Vision Deficiency', 'https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness/causes-color-vision-deficiency' ),
+	),
 	'disclaimer'     => 'Medical disclaimer: this color vision test is for information and screening only. It is not a medical test and cannot diagnose a color vision deficiency or any eye disease. Screen colors vary between devices. If you are worried about your color vision, or it has changed, see an optometrist or eye doctor.',
 	'related'        => array( 'red-green-color-blind-test', 'eye-test', 'astigmatism-test', 'blind-spot-test', 'grey-screen', 'dead-pixel-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

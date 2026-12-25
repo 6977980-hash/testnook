@@ -24,7 +24,7 @@
 		var r = Math.max(w, h) / Math.min(w, h), best = null, err = Infinity;
 		RATIOS.forEach(function (q) { var e = Math.abs(q[0] / q[1] - r) / r; if (e < err) { err = e; best = q; } });
 		var name = best[0] === 21 ? '21:9 (ultrawide, really 64:27 or 43:18)' : best[0] + ':' + best[1];
-		return { name: name, exact: err < 0.012, ratio: r, q: best };
+		return { name: name, exact: err < 0.012, same: best[0] * Math.min(w, h) === best[1] * Math.max(w, h), ratio: r, q: best };
 	}
 	/* Exact ratio in the screen's own orientation, then the usual name when it differs: "4:5", "8:5 (16:10)",
 	   "683:384 (close to 16:9)". 21:9 is a looser sales name that covers 64:27, 43:18 and 12:5. */
@@ -101,10 +101,10 @@
 		set('megapixels', fmt(s.pw * s.ph / 1e6, 2) + ' MP');
 		var nr = nearestRatio(s.pw, s.ph), vr = nearestRatio(s.vw, s.vh);
 		set('ratio', (nr.exact ? nr.name : reduced(Math.max(s.pw, s.ph), Math.min(s.pw, s.ph))));
-		set('ratio-near', nr.exact ? 'exactly ' + nr.name.split(' ')[0] : 'close to ' + nr.name);
+		set('ratio-near', nr.same ? 'exactly ' + nr.name : 'close to ' + nr.name);
 		set('ratio-dec', fmt(nr.ratio, 3) + ':1');
 		set('ratio-reduced', reduced(longP, shortP));
-		set('vp-ratio', fmt(vr.ratio, 2) + ':1 (' + (vr.exact ? '' : 'about ') + vr.name.split(' ')[0] + ')');
+		set('vp-ratio', fmt(vr.ratio, 2) + ':1 (' + (vr.same ? '' : 'about ') + vr.name.split(' ')[0] + ')');
 		U.$$('#si-res-table tr[data-res]', root).forEach(function (tr) { tr.classList.toggle('is-you', tr.getAttribute('data-res') === key); });
 		U.$$('.si-box[data-ratio]', root).forEach(function (b) {
 			var q = b.getAttribute('data-ratio').split(':');
@@ -294,7 +294,7 @@
 	if (copyBtn) {
 		copyBtn.addEventListener('click', function () {
 			var s = read();
-			var txt = 'Screen resolution: ' + s.pw + ' x ' + s.ph + ' physical pixels\nCSS (scaled) size: ' + s.sw + ' x ' + s.sh + '\nDevice pixel ratio: ' + s.dpr + '\nBrowser viewport: ' + s.vw + ' x ' + s.vh + '\nColour depth: ' + s.depth + '-bit';
+			var txt = 'Screen resolution: ' + s.pw + ' x ' + s.ph + ' pixels (reported by the browser)\nCSS (scaled) size: ' + s.sw + ' x ' + s.sh + '\nDevice pixel ratio: ' + s.dpr + '\nBrowser viewport: ' + s.vw + ' x ' + s.vh + '\nColor depth: ' + s.depth + '-bit';
 			var done = function () { U.status($('#si-status'), 'Copied to the clipboard.', 'ok'); };
 			var fail = function () { U.status($('#si-status'), 'Your browser blocked the clipboard. Select the values above and copy them by hand.', 'bad'); };
 			if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, fail); } else { fail(); }

@@ -49,7 +49,7 @@ return array(
 	'trust'          => 'Nothing is sent to Testnook', // replaces the "Nothing is uploaded" badge under the intro (optional)
 	'related'        => array( 'online-mirror', 'mic-test' ),  // preferred related tools; the rest is filled from the hub
 	'stats'          => array( 'cps-5' ),  // boards from tn_boards() (inc/results.php): loads stats.js, prints the site stats block (optional)
-	'updated'        => '2026-10-28',                          // shown as "Last updated"
+	'updated'        => '2026-10-28',                          // shown as "Last updated", and the sitemap lastmod: move it with every content change, never without one
 );
 ```
 
@@ -235,6 +235,13 @@ return array(
   the Inter font) and commit the new image; `--force` regenerates all of them.
   A missing image falls back to `og-default.jpg`.
 - Favicons live in `assets/img/` and are used unless a Site Icon is set in the Customizer.
+
+## Embeds
+
+The embed code's `allow` list comes from `tn_embed_allow()` in `inc/helpers.php`,
+keyed by script name. Full screen is always there. A new script that uses the
+camera, microphone, controller, motion sensors, location, clipboard or a wake
+lock needs an entry, or the browser blocks it inside an embed.
 
 ## IndexNow
 

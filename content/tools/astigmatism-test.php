@@ -43,8 +43,8 @@ return array(
 	'extra'          => array(
 		array(
 			'What astigmatism is',
-			'<p>In a perfect eye, the cornea (the clear front window) is curved like a football: the same in every direction. In an eye with astigmatism it is curved more like a rugby ball or the back of a spoon, steeper in one direction than the other, and sometimes the lens inside adds to this. Light in one direction then focuses at a different point from light in the other, so some lines are sharp while others are blurred. It often comes with short or long sight.</p>
-<p>Astigmatism is very common: most people have a little, and roughly one in three adults has enough to be worth correcting. Typical signs are blur at all distances, letters that look stretched or doubled, squinting, eye strain, headaches after screen work, and glare or halos around lights at night. Glasses with a cylinder lens, toric contact lenses or laser eye surgery correct it.</p>',
+			'<p>In a perfect eye, the cornea (the clear front window) is curved like a basketball: the same in every direction. In an eye with astigmatism it is curved more like an American football or the back of a spoon, steeper in one direction than the other, and sometimes the lens inside adds to this. Light in one direction then focuses at a different point from light in the other, so some lines are sharp while others are blurred. It often comes with short or long sight.</p>
+<p>Astigmatism is very common: a 2018 review of studies from around the world estimated that about 40% of adults have it. Mild astigmatism may cause no symptoms and need no treatment. Typical signs are blur at all distances, letters that look stretched or doubled, squinting, eye strain, headaches after screen work, and glare or halos around lights at night. Glasses with a cylinder lens, toric contact lenses or laser eye surgery correct it.</p>',
 			'what-is-astigmatism',
 		),
 		array(
@@ -61,12 +61,17 @@ return array(
 	'faq'            => array(
 		array( 'How do I know if I have astigmatism?', 'If some lines on the clock dial look clearly darker or sharper than others with one eye, you may have astigmatism. An optometrist confirms it and measures how much.' ),
 		array( 'Is this astigmatism test accurate?', 'It is a classic screening chart and good at showing noticeable astigmatism, but it cannot give the amount or exact axis. Small astigmatism often does not show.' ),
-		array( 'What does the axis in my prescription mean?', 'The axis is the angle, from 1 to 180 degrees, of the cylinder lens that corrects your astigmatism. The darkest lines on the dial point roughly to it.' ),
+		array( 'What does the axis in my prescription mean?', 'The axis is the angle, from 1 to 180 degrees, of the cylinder lens that corrects your astigmatism. With the usual minus cylinder notation it lies at right angles to the darkest lines on the dial: lines darkest at 3 and 9 suggest an axis of about 90 degrees.' ),
 		array( 'Can astigmatism get worse?', 'It usually stays fairly stable in adults. A change that grows quickly can be a sign of keratoconus, a thinning of the cornea, and should be checked.' ),
 		array( 'Does astigmatism make lights look blurry at night?', 'Yes. Streaks or halos around headlights and street lamps are a common sign, because the pupil opens wide in the dark.' ),
 		array( 'Should I do the test with both eyes open?', 'No. With both eyes open the better eye hides the other. Test each eye on its own.' ),
 	),
+	'sources'        => array(
+		array( 'National Eye Institute: Astigmatism', 'https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/astigmatism' ),
+		array( 'Perches S, Collados MV, Ares J, "Retinal Image Simulation of Subjective Refraction Techniques", PLOS ONE, 2016 (how the clock dial test works)', 'https://doi.org/10.1371/journal.pone.0150204' ),
+		array( 'Hashemi H et al., "Global and regional estimates of prevalence of refractive errors", Journal of Current Ophthalmology, 2018', 'https://doi.org/10.1016/j.joco.2017.08.009' ),
+	),
 	'disclaimer'     => 'Medical disclaimer: this astigmatism test is for information and screening only. It is not an eye examination and cannot diagnose or measure astigmatism or any eye condition. If your vision is blurred, distorted or has changed, see an optometrist or eye doctor.',
 	'related'        => array( 'eye-test', 'blind-spot-test', 'color-vision-test', 'red-green-color-blind-test', 'white-screen', 'screen-resolution' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

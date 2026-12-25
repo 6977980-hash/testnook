@@ -51,14 +51,14 @@ return array(
 		'Use <strong>Sweep</strong> once to hear where the sound disappears for you and what your speaker can still play.',
 	),
 	'howto_title'    => 'How to use the online dog whistle',
-	'results'        => '<p>Humans hear up to about 20 kHz as children, falling to around 15-17 kHz for many adults. Dogs hear up to roughly 45 kHz, so a 16-22 kHz whistle sounds faint or silent to you but clear to them. That is the whole idea of a "silent" dog whistle: it is not silent, just above most human hearing.</p>
+	'results'        => '<p>Young people can hear up to about 20 kHz, and the limit falls with age. In a 2021 study of 162 healthy adults, everyone aged 21 to 30 heard 16 kHz and about half heard 20 kHz; nobody aged 51 to 60 heard 20 kHz. Dogs hear up to roughly 45 kHz, so a 16-22 kHz whistle sounds faint or silent to you but clear to them. That is the whole idea of a "silent" dog whistle: it is not silent, just above most human hearing.</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Frequency</th><th>Who hears it</th><th>Typical use</th></tr></thead>
 <tbody>
 <tr><td>4-8 kHz</td><td>Everyone</td><td>Audible training whistle, recall at a distance</td></tr>
 <tr><td>8-14 kHz</td><td>Most people and dogs</td><td>Sharper training signal</td></tr>
 <tr><td>15-18 kHz</td><td>Children, young adults, dogs</td><td>Quieter whistle for shared spaces</td></tr>
-<tr><td>18-22 kHz</td><td>Few adults; dogs clearly</td><td>"Silent" dog whistle range</td></tr>
+<tr><td>18-22 kHz</td><td>Some young adults; dogs clearly</td><td>"Silent" dog whistle range</td></tr>
 </tbody></table></div>
 <p>Small phone and laptop speakers often roll off above 16-18 kHz, so the top of the range may come out weak or not at all. If your dog does not react to 20 kHz, try 12-16 kHz or use headphones held near the dog only for a quick check.</p>',
 	'extra'          => array(
@@ -69,7 +69,7 @@ return array(
 		),
 		array(
 			'Can other animals hear it?',
-			'<p>Cats hear even higher than dogs (up to about 64 kHz) and will usually notice the sound too. Rabbits, guinea pigs and many rodents are sensitive to high pitches, so keep the volume low and the sessions short around other pets. To find the highest pitch you can hear yourself, try the <a href="/hearing-frequency-test/">hearing frequency test</a>, and for any other exact tone use the <a href="/tone-generator/">tone generator</a>.</p>',
+			'<p>Cats hear even higher than dogs (up to 85 kHz for a loud sound, in a 1985 study) and will usually notice the sound too. Rabbits, guinea pigs and many rodents are sensitive to high pitches, so keep the volume low and the sessions short around other pets. To find the highest pitch you can hear yourself, try the <a href="/hearing-frequency-test/">hearing frequency test</a>, and for any other exact tone use the <a href="/tone-generator/">tone generator</a>.</p>',
 			'other-animals',
 		),
 	),
@@ -86,7 +86,12 @@ return array(
 		array( 'Is the dog whistle harmful to dogs?', 'Not at sensible volume and short use. Do not play it loudly next to a dog\'s ears or for long periods, and stop if your dog seems distressed.' ),
 		array( 'Does it work on iPhone and Android?', 'Yes. Tap and hold the button. If nothing plays on iPhone, turn off silent mode and turn the media volume up.' ),
 	),
+	'sources'        => array(
+		array( 'Louisiana State University School of Veterinary Medicine: How Well Do Dogs and Other Animals Hear?', 'https://www.lsu.edu/vetmed/deafness/hearingrange.php' ),
+		array( 'Heffner RS, Heffner HE, "Hearing range of the domestic cat", Hearing Research, 1985', 'https://doi.org/10.1016/0378-5955(85)90100-5' ),
+		array( 'Wang M et al., "Extended high-frequency audiometry in healthy adults with different age groups", Journal of Otolaryngology - Head & Neck Surgery, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8394048/' ),
+	),
 	'disclaimer'     => 'Use the whistle at a low to moderate volume and for short periods. High-pitched sounds can be uncomfortable or harmful for dogs, cats and other pets at close range, and can damage speakers at full volume. Never play it directly into an animal\'s ear.',
 	'related'        => array( 'tone-generator', 'hearing-frequency-test', 'white-noise-generator', 'speaker-cleaner', 'sound-test', 'bass-test', 'metronome', 'headphone-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

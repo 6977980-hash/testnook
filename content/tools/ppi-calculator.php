@@ -49,7 +49,7 @@ return array(
 	'howto'          => array(
 		'Pick a screen from <strong>Common screens</strong>, or type the horizontal and vertical resolution in pixels.',
 		'Enter the diagonal size from the spec sheet, in inches or centimeters.',
-		'Press <strong>Use my screen</strong> to fill in this device\'s resolution; add its diagonal (the <a href="/screen-size/">screen size</a> page can measure it).',
+		'Press <strong>Use my screen</strong> to fill in the resolution your browser reports for this device; add its diagonal (the <a href="/screen-size/">screen size</a> page can measure it).',
 		'Read the PPI and the other values; they update as you type.',
 	),
 	'howto_title'    => 'How to use the PPI calculator',
@@ -84,7 +84,7 @@ return array(
 	),
 	'fixes'          => array(
 		array( 'The PPI does not match the spec sheet', 'Spec sheets round the diagonal (a "27 inch" monitor is often 27.0 to 27.2 inches) and some round the PPI. A difference of 1-2% is normal.' ),
-		array( 'Use my screen gives the wrong resolution', 'The browser reports the screen this window is on, multiplied by the pixel ratio. Reset browser zoom to 100% (Ctrl+0) and make sure the window is on the right monitor.' ),
+		array( 'Use my screen gives the wrong resolution', 'The browser reports the screen this window is on, multiplied by the pixel ratio. Reset browser zoom to 100% (Ctrl+0) and make sure the window is on the right monitor. If the system is not set to the panel\'s native resolution, type the resolution from the spec sheet instead.' ),
 		array( 'I only know the size in centimeters', 'Choose cm as the unit. The calculator converts it to inches for you.' ),
 	),
 	'faq'            => array(
@@ -96,5 +96,5 @@ return array(
 		array( 'What is dot pitch?', 'The distance between two pixel centers, in millimeters. A 24 inch 1080p monitor has a dot pitch of about 0.277 mm.' ),
 	),
 	'related'        => array( 'screen-size', 'screen-resolution', 'aspect-ratio-calculator', 'screen-ratio', 'online-ruler', 'dpi-analyzer' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

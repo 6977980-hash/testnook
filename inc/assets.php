@@ -36,6 +36,9 @@ add_action(
 				}
 			}
 		}
+		if ( tn_device_check_here() ) {
+			$css .= "\n" . file_get_contents( TN_DIR . '/assets/css/tools/device-check.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
 		// Strip comments and collapse whitespace; the files stay readable in the repo.
 		$css = preg_replace( '#/\*.*?\*/#s', '', $css );
 		$css = preg_replace( '/\s+/', ' ', $css );
@@ -63,6 +66,10 @@ add_action(
 			'before'
 		);
 
+		if ( tn_device_check_here() ) {
+			// Only the starter; run.js and the checks load after Start.
+			wp_enqueue_script( 'tn-check', TN_URI . '/assets/js/check/start.js', array( 'tn-site' ), tn_asset_ver( 'assets/js/check/start.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 		if ( $def && ( ! empty( $def['stats'] ) || ! empty( $def['share'] ) ) && ! tn_is_embed() ) {
 			wp_enqueue_script( 'tn-share', TN_URI . '/assets/js/share.js', array( 'tn-site' ), tn_asset_ver( 'assets/js/share.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}

@@ -243,6 +243,27 @@ function tn_schema_graph() {
 
 	if ( is_front_page() ) {
 		$home = tn_home_def();
+		if ( TN_DEVICE_CHECK ) {
+			$graph[] = array(
+				'@type'               => 'WebApplication',
+				'@id'                 => home_url( '/#device-check' ),
+				'name'                => TN_SITE_NAME . ' Device Check',
+				'url'                 => home_url( '/' ),
+				'description'         => $home['description'],
+				'inLanguage'          => 'en',
+				'isPartOf'            => array( '@id' => home_url( '/#website' ) ),
+				'applicationCategory' => 'UtilitiesApplication',
+				'operatingSystem'     => 'Any (runs in a web browser)',
+				'browserRequirements' => 'Requires JavaScript and a modern browser',
+				'isAccessibleForFree' => true,
+				'offers'              => array(
+					'@type'         => 'Offer',
+					'price'         => '0',
+					'priceCurrency' => 'USD',
+				),
+				'publisher'           => array( '@id' => home_url( '/#organization' ) ),
+			);
+		}
 		if ( ! empty( $home['faq'] ) ) {
 			$graph[] = tn_schema_faq( $home['faq'], home_url( '/' ) );
 		}

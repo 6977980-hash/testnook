@@ -147,6 +147,17 @@ add_filter(
 	10,
 	2
 );
+// WordPress adds the homepage by itself, without a post; its date is in content/home.php.
+add_filter(
+	'wp_sitemaps_posts_show_on_front_entry',
+	function ( $entry ) {
+		$home = tn_home_def();
+		if ( ! empty( $home['updated'] ) ) {
+			$entry['lastmod'] = $home['updated'];
+		}
+		return $entry;
+	}
+);
 // Embed-mode URLs and drafts never belong in the sitemap; theme pages are all published pages already.
 
 /*

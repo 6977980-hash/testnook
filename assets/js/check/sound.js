@@ -4,7 +4,7 @@
 	var T = window.TNCheck;
 	var SECONDS = 1.6;
 
-	T.add('sound', function (box, api) {
+	T.add('sound', function (box, api, step) {
 		var AC = window.AudioContext || window.webkitAudioContext;
 		var canPan = AC && 'createChannelMerger' in AC.prototype;
 		if (!AC || !canPan) {
@@ -29,6 +29,7 @@
 			var go = function () {
 				if (!api.alive() || !ctx) { return; }
 				quiet();
+				if (document.hidden) { api.status(T.HIDDEN, ''); return; }
 				var t = ctx.currentTime, gain = ctx.createGain(), merge = ctx.createChannelMerger(2);
 				osc = ctx.createOscillator();
 				osc.type = 'triangle';
@@ -50,7 +51,7 @@
 				api.canPass(!!(played.left && played.right));
 				timer = setTimeout(function () {
 					quiet();
-					api.status(played.left && played.right ? 'Did you hear both tones clearly, each from its own side?' : 'Now play the other side.', '');
+					api.status(played.left && played.right ? (step.oneSpeaker ? 'Did you hear both tones clearly?' : 'Did you hear both tones clearly, each from its own side?') : 'Now play the other side.', '');
 				}, SECONDS * 1000);
 			};
 			if (ctx.state === 'running') { go(); return; }

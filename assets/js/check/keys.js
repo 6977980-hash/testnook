@@ -59,8 +59,8 @@
 					api.status(done + ' of ' + order.length + ' keys', '');
 				}
 			}
-			api.info(detail());
-			api.canPass(true);
+			api.info(detail(), done > 0 && done < order.length);
+			api.canPass(done > 0);
 		}
 		document.addEventListener('keydown', down);
 		api.info(detail());

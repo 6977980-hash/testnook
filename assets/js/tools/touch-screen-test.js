@@ -10,10 +10,11 @@
 	var ic = ink.getContext('2d'), lc = live.getContext('2d');
 	var out = { now: $('#ts-now'), max: $('#ts-max'), cov: $('#ts-cov'), type: $('#ts-type') };
 	var COLOURS = ['#0f9d8a', '#e2563b', '#3b6fe2', '#d39a0b', '#9b4fd1', '#1aa34a', '#d6337a', '#0b8fc4', '#7a6a12', '#555f6e'];
+	var SWIPE = 'Swipe over every square until the whole grid is green.';
 	var dpr = Math.min(2, window.devicePixelRatio || 1);
 
 	var mode = 'draw', gridSize = 'fine', pointers = {}, slot = 0, maxTouches = 0, raf = 0;
-	var cols = 0, rows = 0, cell = 0, filled = null, filledCount = 0, w = 0, h = 0;
+	var cols = 0, rows = 0, cell = 0, filled = null, filledCount = 0, unsureCount = 0, w = 0, h = 0;
 
 	function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
 
@@ -23,18 +24,35 @@
 		cols = Math.max(4, Math.round(w / cell));
 		rows = Math.max(4, Math.round(h / cell));
 		filled = new Uint8Array(cols * rows);
-		filledCount = 0;
+		filledCount = unsureCount = 0;
 		drawGrid();
 		updateCoverage();
+	}
+
+	/* filled: 1 = the screen reported a touch in this square (green), 2 = the finger only jumped over it (striped). */
+	function paintCell(i) {
+		var cw = w / cols, ch = h / rows, x = (i % cols) * cw + 1, y = Math.floor(i / cols) * ch + 1;
+		ic.save();
+		ic.beginPath();
+		ic.rect(x, y, cw - 1, ch - 1);
+		ic.clip();
+		ic.clearRect(x, y, cw, ch);
+		if (filled[i] === 1) {
+			ic.fillStyle = css('--ok') || '#15803d';
+			ic.fillRect(x, y, cw, ch);
+		} else {
+			ic.strokeStyle = css('--warn') || '#b45309';
+			ic.lineWidth = 3 * dpr;
+			ic.beginPath();
+			for (var d = -ch; d < cw; d += 9 * dpr) { ic.moveTo(x + d, y + ch); ic.lineTo(x + d + ch, y); }
+			ic.stroke();
+		}
+		ic.restore();
 	}
 
 	function drawGrid() {
 		ic.clearRect(0, 0, w, h);
 		var cw = w / cols, ch = h / rows;
-		ic.fillStyle = css('--ok') || '#15803d';
-		for (var i = 0; i < filled.length; i++) {
-			if (filled[i]) { ic.fillRect((i % cols) * cw, Math.floor(i / cols) * ch, cw, ch); }
-		}
 		ic.strokeStyle = css('--border') || '#ccc';
 		ic.lineWidth = 1;
 		ic.beginPath();
@@ -43,23 +61,25 @@
 		ic.stroke();
 	}
 
-	function markCell(px, py) {
+	function markCell(px, py, sure) {
 		var cx = Math.floor(px / (w / cols)), cy = Math.floor(py / (h / rows));
 		if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) { return; }
 		var i = cy * cols + cx;
-		if (filled[i]) { return; }
-		filled[i] = 1;
-		filledCount++;
-		ic.fillStyle = css('--ok') || '#15803d';
-		var cw = w / cols, ch = h / rows;
-		ic.fillRect(cx * cw + 1, cy * ch + 1, cw - 1, ch - 1);
+		if (filled[i] === 1 || (!sure && filled[i])) { return; }
+		if (filled[i]) { unsureCount--; }
+		filled[i] = sure ? 1 : 2;
+		if (sure) { filledCount++; } else { unsureCount++; }
+		paintCell(i);
 		updateCoverage();
 	}
 
-	// Mark every cell along a segment so fast swipes do not leave gaps.
+	// Only squares with a real touch report count. A jump of more than one square may have
+	// crossed a dead zone, so the squares under it are striped until they are touched again.
 	function markLine(x0, y0, x1, y1) {
-		var steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (Math.min(w / cols, h / rows) / 2)));
-		for (var s = 0; s <= steps; s++) { markCell(x0 + (x1 - x0) * s / steps, y0 + (y1 - y0) * s / steps); }
+		markCell(x1, y1, true);
+		var far = Math.max(Math.abs(x1 - x0) / (w / cols), Math.abs(y1 - y0) / (h / rows));
+		if (far <= 1) { return; }
+		for (var n = Math.ceil(far * 4), s = 1; s < n; s++) { markCell(x0 + (x1 - x0) * s / n, y0 + (y1 - y0) * s / n, false); }
 	}
 
 	function updateCoverage() {
@@ -67,7 +87,10 @@
 		var pct = filledCount / filled.length * 100;
 		out.cov.textContent = Math.floor(pct) + '%';
 		if (filledCount === filled.length) {
-			U.status(statusEl, 'Every square responded. No dead zones found on this screen.', 'ok');
+			U.status(statusEl, 'Every square responded. No dead zones found on this screen. A spot smaller than a square can still be missed.', 'ok');
+		} else if (filledCount) {
+			var text = unsureCount ? 'Striped squares were crossed too fast to be sure. Go over them again slowly.' : SWIPE;
+			if (statusEl.textContent !== text) { U.status(statusEl, text, ''); }
 		}
 	}
 
@@ -101,7 +124,7 @@
 		var p = pos(e);
 		pointers[e.pointerId] = { x: p.x, y: p.y, c: COLOURS[slot++ % COLOURS.length], n: slot, size: Math.max(e.width || 0, e.height || 0) };
 		out.type.textContent = e.pointerType === 'touch' ? 'Finger' : e.pointerType === 'pen' ? 'Stylus' : 'Mouse';
-		if (mode === 'grid') { markCell(p.x, p.y); } else { dot(pointers[e.pointerId], p); }
+		if (mode === 'grid') { markCell(p.x, p.y, true); } else { dot(pointers[e.pointerId], p); }
 		count();
 		if (!raf) { raf = requestAnimationFrame(drawLive); }
 	}
@@ -169,7 +192,7 @@
 		lc.clearRect(0, 0, w, h);
 		maxTouches = 0;
 		out.max.textContent = '0';
-		if (mode === 'grid') { setupGrid(); U.status(statusEl, 'Swipe over every square until the whole grid is green.', ''); } else { U.status(statusEl, 'Cleared. Draw again with one or more fingers.', ''); }
+		if (mode === 'grid') { setupGrid(); U.status(statusEl, SWIPE, ''); } else { U.status(statusEl, 'Cleared. Draw again with one or more fingers.', ''); }
 	}
 
 	function setMode(m) {

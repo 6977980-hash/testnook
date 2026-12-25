@@ -2,8 +2,8 @@
 
 Date: 25 Dec 2026. From the cross-check of ChatGPT's audit
 (https://claude.ai/artifact/MkwPbk5cL9RuqVLE7ZS1PH), approved by Ali on
-25 Dec 2026. `TN_VERSION` **0.8.2**. No URL, title, H1, canonical or FAQ markup
-change. Totals unchanged: 120 tools, 44 guides, 185 URLs.
+25 Dec 2026. `TN_VERSION` **0.8.2**. No URL, title, H1 or canonical changed; one description and some FAQ answers were reworded.
+Totals unchanged: 120 tools, 44 guides, 185 URLs.
 
 ## What changed
 

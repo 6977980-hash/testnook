@@ -21,6 +21,7 @@ return array(
 		<label>New width (W2)<input type="number" id="ar-w2" min="0" max="32768" step="any" value="1280" inputmode="decimal"></label>
 		<label>New height (H2)<input type="number" id="ar-h2" min="0" max="32768" step="any" value="" inputmode="decimal"></label>
 	</div>
+	<p class="si-note is-bad" id="ar-msg" role="alert"></p>
 	<div class="btn-row"><label class="si-check"><input type="checkbox" id="ar-round" checked> Round to whole pixels</label><button type="button" class="btn btn-sm" id="ar-swap">Swap width and height</button></div>
 	<div class="stats" style="margin-top:14px">
 		<div class="stat"><span class="stat-label">Aspect ratio</span><span class="stat-value" id="ar-ratio">-</span></div>
@@ -77,5 +78,5 @@ return array(
 		array( 'Can I use this for print sizes?', 'Yes. Turn off rounding and enter sizes in centimeters or inches instead of pixels; the maths is the same.' ),
 	),
 	'related'        => array( 'screen-ratio', 'ppi-calculator', 'screen-resolution', 'screen-size', 'online-ruler', 'device-info' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

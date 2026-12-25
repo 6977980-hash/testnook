@@ -55,7 +55,7 @@ return array(
 <li><strong>Upload (Mbps)</strong> is how fast you send data: your video in calls, cloud backups, posting videos. 3 Mbps is enough for an HD call; many home plans upload far slower than they download.</li>
 <li><strong>Ping</strong> is the time for a small message to reach the test server and come back. Under 20 ms is excellent, 20 to 50 ms is good, 50 to 100 ms is fine for most things, and over 100 ms is noticeable in fast games.</li>
 <li><strong>Jitter</strong> is how much the ping changes from one message to the next. Under 10 ms is smooth; over 30 ms causes choppy calls and rubber-banding in games.</li>
-<li><strong>Ping while downloading and uploading</strong> shows what happens when the line is full. If ping jumps from 15 ms to 300 ms, your router lets a queue build up. That is bufferbloat, graded A+ (under 5 ms extra) to F (over 400 ms extra).</li>
+<li><strong>Ping while downloading and uploading</strong> shows what happens when the line is full. If ping jumps from 15 ms to 300 ms, your router lets a queue build up. That is bufferbloat, graded A+ (under 5 ms extra) to F (over 400 ms extra). If the loaded ping could only be measured in one direction, the grade says which one.</li>
 </ul>
 <p>The test runs against the nearest Cloudflare data center (named under the results), which is close to most people, so the numbers show what your line can do. Speeds to a far-away server, or to a busy website, can be lower.</p>',
 	'extra'          => array(
@@ -93,5 +93,5 @@ return array(
 		array( 'Does the speed test see my data or location?', 'No files or personal data are read or sent. The test server, like any website, sees your IP address while the test runs, and the page shows the city and network that IP belongs to. Nothing is stored by Testnook; your result history stays in your browser.' ),
 	),
 	'related'        => array( 'ping-test', 'what-is-my-ip', 'dns-lookup', 'webrtc-leak-test', 'device-info', 'what-is-my-browser', 'zoom-test', 'webgl-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

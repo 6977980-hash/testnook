@@ -27,7 +27,7 @@
 		stateEl.textContent = bat.charging ? (pct >= 100 ? 'Plugged in, fully charged' : 'Charging') : 'On battery';
 		out.full.textContent = bat.charging ? dur(bat.chargingTime) : '-';
 		out.empty.textContent = bat.charging ? '-' : dur(bat.dischargingTime);
-		if (test) { sample(); }
+		if (test) { if (bat.charging) { endOnCharger(); } else { sample(); } }
 	}
 
 	// Least-squares slope of level (%) over time (hours) from the samples taken at each level change.
@@ -47,25 +47,42 @@
 			li.textContent = (h * 60 >= 0.5 ? dur(h * 3600) : '0 min') + ': ' + Math.round(lvl) + '%';
 			log.appendChild(li);
 		}
-		if (bat.charging) {
-			U.status(statusEl, 'The device is charging, so the drain test is paused. Unplug the charger to continue.', 'bad');
-		}
 	}
 
-	function tick() {
-		var sec = (performance.now() - test.t0) / 1000, used = test.start - bat.level * 100;
+	// Elapsed time, percent used and the estimate, from the samples taken on battery. Returns the estimate as text, '' when there is none yet.
+	function report() {
+		var sec = (performance.now() - test.t0) / 1000, used = test.start - test.pts[test.pts.length - 1][1];
 		out.elapsed.textContent = sec >= 30 ? dur(sec) : '0 min';
 		out.used.textContent = Math.max(0, Math.round(used)) + '%';
-		if (test.pts.length >= 3 && used >= 2) {
+		if (test.pts.length >= 3 && used > 2 - 1e-6) {
 			var rate = -slope(test.pts);
 			if (rate > 0) {
 				out.rate.textContent = rate.toFixed(1) + '% / h';
 				out.runtime.textContent = dur(100 / rate * 3600);
-				U.status(statusEl, 'At this rate a full charge lasts about ' + dur(100 / rate * 3600) + ' with the screen on. Keep going for a steadier estimate.', 'ok');
+				return dur(100 / rate * 3600);
 			}
-		} else if (!bat.charging) {
+		}
+		return '';
+	}
+
+	function tick() {
+		if (bat.charging) { endOnCharger(); return; }
+		sample();
+		var full = report();
+		if (full) {
+			U.status(statusEl, 'At this rate a full charge lasts about ' + full + ' with the screen on. Keep going for a steadier estimate.', 'ok');
+		} else {
 			U.status(statusEl, 'Measuring... the estimate appears after the battery has dropped 2%. Leave this tab open and the screen on.', '');
 		}
+	}
+
+	/* Charging ends the run: time on the charger would make the drain look slower than it is. The estimate from
+	   before the charger stays on the page. */
+	function endOnCharger() {
+		var full = report();
+		stop();
+		U.status(statusEl, full ? 'Charger connected, so the drain test has ended. Before that, a full charge was on course to last about ' + full + '. For a new measurement, unplug the charger and press Start drain test.'
+			: 'Charger connected before the battery had dropped 2%, so there is no estimate. Unplug the charger and press Start drain test again.', full ? '' : 'bad');
 	}
 
 	function start() {
@@ -73,7 +90,6 @@
 		test = { t0: performance.now(), start: bat.level * 100, pts: [] };
 		log.innerHTML = '';
 		out.rate.textContent = out.runtime.textContent = '-';
-		sample();
 		tick();
 		timer = setInterval(tick, 5000);
 		startBtn.disabled = true;

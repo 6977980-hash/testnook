@@ -7,13 +7,17 @@
 	var root = document.querySelector('[data-tool="edpi-calculator"]');
 	if (!root) { return; }
 	var $ = function (s) { return root.querySelector(s); };
-	var DPI_MIN = 50, DPI_MAX = 50000, SENS_MAX = 10000, YAW_MAX = 10;
+	var DPI_MIN = 50, DPI_MAX = 50000, SENS_MIN = 0.0001, SENS_MAX = 10000, YAW_MAX = 10;
 
 	var dpiEl = $('#ed-dpi'), sensEl = $('#ed-sens'), fromEl = $('#ed-from'), toEl = $('#ed-to'), dpi2El = $('#ed-dpi2');
 	var yawFromEl = $('#ed-yaw-from'), yawToEl = $('#ed-yaw-to'), msg = $('#ed-msg');
 
 	function num(el) { var v = String(el.value).trim(); return v === '' ? NaN : Number(v); }
-	function fmt(n, d) { return Number(n.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d }); }
+	// Up to d decimals; numbers below 1 get as many as they need for 3 significant digits, so small results never show as 0.
+	function fmt(n, d) {
+		if (n > 0 && n < 1) { d = Math.min(20, Math.max(d, 2 - Math.floor(Math.log10(n)))); }
+		return Number(n.toFixed(d)).toLocaleString('en-US', { maximumFractionDigits: d });
+	}
 	// Sensitivity: 3 decimals is what most games accept; show more only for tiny values.
 	function sens(n) { return fmt(n, n < 0.1 ? 4 : 3); }
 	function text(id, v) { $(id).textContent = v; }
@@ -34,7 +38,7 @@
 		var dpi2raw = num(dpi2El), dpi2 = isNaN(dpi2raw) ? dpi : dpi2raw;
 		var errors = [];
 		if (!(dpi >= DPI_MIN && dpi <= DPI_MAX)) { errors.push('Enter a DPI between 50 and 50,000.'); }
-		if (!(s > 0 && s <= SENS_MAX)) { errors.push('Enter an in-game sensitivity above 0.'); }
+		if (!(s >= SENS_MIN && s <= SENS_MAX)) { errors.push('Enter an in-game sensitivity between 0.0001 and 10,000.'); }
 		if (!(yawFrom > 0 && yawFrom <= YAW_MAX)) { errors.push('Enter the yaw of your game, for example 0.022.'); }
 		var convOk = yawTo > 0 && yawTo <= YAW_MAX && dpi2 >= DPI_MIN && dpi2 <= DPI_MAX;
 		if (!isNaN(dpi2raw) && !(dpi2raw >= DPI_MIN && dpi2raw <= DPI_MAX)) { errors.push('Enter a new DPI between 50 and 50,000, or leave it empty.'); }
@@ -42,7 +46,7 @@
 		msg.textContent = errors.join(' ');
 
 		var allBody = $('#ed-all');
-		if (!(dpi >= DPI_MIN && dpi <= DPI_MAX && s > 0 && s <= SENS_MAX && yawFrom > 0 && yawFrom <= YAW_MAX)) {
+		if (!(dpi >= DPI_MIN && dpi <= DPI_MAX && s >= SENS_MIN && s <= SENS_MAX && yawFrom > 0 && yawFrom <= YAW_MAX)) {
 			clear(['#ed-edpi', '#ed-cm360', '#ed-in360', '#ed-counts', '#ed-out-sens']);
 			text('#ed-edpi-note', ''); text('#ed-out-note', '');
 			allBody.textContent = '';

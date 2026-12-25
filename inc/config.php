@@ -20,6 +20,10 @@ define( 'TN_CONTACT_EMAIL', 'contact@testnook.com' );
 define( 'TN_ADS_ENABLED', false );
 define( 'TN_ADSENSE_CLIENT', '' );
 
+// Homepage Device Check (templates/parts/device-check.php, assets/js/check/).
+// false removes the card, its CSS, scripts, schema and the homepage text about it.
+define( 'TN_DEVICE_CHECK', true );
+
 // Analytics ids. Empty means the tag is not printed.
 define( 'TN_GA4_ID', 'G-RS6YGDD3HR' ); // inc/analytics.php; skipped outside production and in embeds
 define( 'TN_CLARITY_ID', '' );  // e.g. abcd1234ef

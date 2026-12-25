@@ -53,6 +53,14 @@ function tn_embed_allow( $def ) {
 	return implode( '; ', array_unique( $allow ) );
 }
 
+/**
+ * True when the current page shows the homepage Device Check. A search link
+ * (/?q=...) leaves it out, so the results stay at the top.
+ */
+function tn_device_check_here() {
+	return TN_DEVICE_CHECK && is_front_page() && empty( $_GET['q'] ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+
 /** The iframe + credit link for a tool. $theme is '', 'light' or 'dark'. */
 function tn_embed_code( $def, $width = '100%', $height = 620, $theme = '' ) {
 	$src = add_query_arg( 'embed', '1', tn_tool_url( $def['slug'] ) );

@@ -28,6 +28,7 @@ inc/leaderboards.php nicknames, top-10 boards, moderation screen
 inc/guides.php       guide lists, cards, live-stats tokens, /guides/ index
 content/catalog.php  the 8 hubs and the full list of planned tools, in launch order
 content/home.php     homepage copy
+assets/js/check/     homepage Device Check: start.js (starter), run.js (steps, report), one file per kind of check (switch: TN_DEVICE_CHECK)
 content/tools/       one file per live tool          -> /<slug>/
 content/hubs/        one file per hub                -> /<hub>/
 content/pages/       about, contact, privacy, terms, guides, leaderboards, embed-tools -> /<slug>/

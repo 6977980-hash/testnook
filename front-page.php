@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: hero with search, all tests grouped by hub, short guide and FAQ.
+ * Homepage: hero with the Device Check and search, all tests grouped by hub, short guide and FAQ.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,6 +12,11 @@ get_header();
 		<section class="hero">
 			<h1><?php echo esc_html( $home['h1'] ); ?></h1>
 			<p class="lede"><?php echo esc_html( $home['intro'] ); ?></p>
+			<?php
+			if ( tn_device_check_here() ) {
+				get_template_part( 'templates/parts/device-check' );
+			}
+			?>
 			<div class="search" role="search">
 				<?php echo tn_icon( 'search', 20 ); // phpcs:ignore ?>
 				<label class="visually-hidden" for="tool-search">Search tests</label>

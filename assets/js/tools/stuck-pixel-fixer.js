@@ -1,4 +1,6 @@
-/* Stuck pixel fixer: a draggable flashing box (or the whole screen) cycling random R/G/B/black/white. */
+/* Stuck pixel fixer: a draggable flashing box (or the whole screen) cycling random R/G/B/black/white.
+   Flash limits (WCAG 2.3.1): the box may flash fast only because it stays under 21,824 CSS px2 (a quarter of a 341 x 256
+   field), so its slider stops at 140 px. Anything larger must stay at or below three flashes in any second. */
 (function () {
 	'use strict';
 	var root = document.querySelector('[data-tool="stuck-pixel-fixer"]');
@@ -12,7 +14,9 @@
 	var box = $('#spf-box'), screen = $('#spf-screen'), preview = $('#spf-preview');
 	var speedBtns = U.$$('[data-spf-speed]', root);
 
-	var speed = 'fast', target = null, raf = 0, last = 0, startedAt = 0, statusAt = 0;
+	// One flash is a pair of changes, so a color every 250 ms is at most 5 changes, or 2 flashes, in any second.
+	var SLOW_MS = 250;
+	var speed = 'fast', color = -1, target = null, raf = 0, last = 0, startedAt = 0, statusAt = 0;
 	var pos = null;
 
 	function sizeBox() {
@@ -37,9 +41,12 @@
 
 	function loop(now) {
 		raf = requestAnimationFrame(loop);
-		if (speed === 'gentle' && now - last < 100) { return; }
-		last = now;
-		target.style.background = COLORS[(Math.random() * COLORS.length) | 0];
+		if ((speed === 'fast' && target === box) || now - last >= SLOW_MS) {
+			last = now;
+			// Never the same color twice in a row, so the slow speed does not waste a step.
+			color = (color + 1 + Math.floor(Math.random() * (COLORS.length - 1))) % COLORS.length;
+			target.style.background = COLORS[color];
+		}
 		var elapsed = (now - startedAt) / 1000, limit = Number(mins.value) * 60;
 		if (now - statusAt > 1000) {
 			statusAt = now;

@@ -1,4 +1,4 @@
-/* Frame skipping test: 12 cells, one lit per refresh via requestAnimationFrame. The cell index follows elapsed frames, so a frame the browser misses also shows as a gap in a photo. Measures the refresh rate (median rAF interval) and counts browser-missed frames. */
+/* Frame skipping test: starts on a button because the cells flicker. 12 cells, one lit per refresh via requestAnimationFrame. The cell index follows elapsed frames, so a frame the browser misses also shows as a gap in a photo. Measures the refresh rate (median rAF interval) and counts browser-missed frames. */
 (function () {
 	'use strict';
 	var root = document.querySelector('[data-tool="frame-skipping-test"]');
@@ -7,11 +7,11 @@
 	var $ = function (s) { return root.querySelector(s); };
 
 	var box = $('#fs-cells'), hzEl = $('#fs-hz'), msEl = $('#fs-ms'), framesEl = $('#fs-frames'), missedEl = $('#fs-missed');
-	var statusEl = $('#fs-status'), pauseBtn = $('#fs-pause');
+	var statusEl = $('#fs-status'), pauseBtn = $('#fs-pause'), againBtn = $('#fs-again');
 	var N = 12, cells = [], i;
 	for (i = 0; i < N; i++) { cells.push(box.appendChild(document.createElement('span'))); }
 
-	var deltas = [], lastT = 0, interval = 0, frames = 0, missed = 0, cell = 0, lastReport = 0, paused = false, told = false;
+	var deltas = [], lastT = 0, interval = 0, frames = 0, missed = 0, cell = 0, lastReport = 0, paused = false, started = false, told = false;
 
 	function median(a) {
 		var s = a.slice().sort(function (p, q) { return p - q; });
@@ -75,13 +75,23 @@
 		U.status(statusEl, 'Measuring your display. Keep this tab in front for a few seconds.', '');
 	}
 
+	function start() {
+		started = true;
+		againBtn.disabled = false;
+		pauseBtn.classList.remove('btn-primary');
+		pauseBtn.textContent = 'Pause';
+		pauseBtn.setAttribute('aria-pressed', 'false');
+		reset();
+		requestAnimationFrame(frame);
+	}
+
 	pauseBtn.addEventListener('click', function () {
+		if (!started) { start(); return; }
 		paused = !paused;
 		pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
 		pauseBtn.textContent = paused ? 'Resume' : 'Pause';
 	});
-	$('#fs-again').addEventListener('click', reset);
+	againBtn.addEventListener('click', reset);
 	document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastT = 0; } });
 	light(0);
-	requestAnimationFrame(frame);
 }());

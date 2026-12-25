@@ -1,6 +1,7 @@
 /* Eye test: a tumbling E visual acuity test and a letter chart, sized for the chosen viewing distance with the shared
    screen calibration (TNScreenCal). A 20/20 letter is 5 arcminutes tall at the viewing distance. Each line shows
-   five Es; three right passes the line, three wrong ends the eye. Lines too small for the screen's pixels are skipped. */
+   five Es; three right passes the line, three wrong ends the eye. Lines too small for the screen's pixels are skipped.
+   Without a valid calibration the chart is an unscored preview and Start opens the calibration box instead. */
 (function () {
 	'use strict';
 	var root = document.querySelector('[data-tool="eye-test"]');
@@ -10,7 +11,7 @@
 
 	var stage = $('#et-stage'), canvas = $('#et-canvas'), ctx = canvas.getContext('2d'), statusEl = $('#et-status');
 	var distSel = $('#et-dist'), answers = $('#et-answers'), lineEl = $('#et-line'), resR = $('#et-res-right'), resL = $('#et-res-left');
-	var startBtn = $('#et-start');
+	var startBtn = $('#et-start'), calBox = $('#sc-cal');
 
 	var LINES = [200, 100, 70, 50, 40, 30, 25, 20, 15, 10];
 	var DIRS = ['right', 'down', 'left', 'up'];
@@ -70,11 +71,32 @@
 		lineEl.textContent = 'Line ' + label(x) + ' - letter ' + (run.shown + 1) + ' of 5';
 	}
 
+	function needCal() {
+		return (CAL.calibrated() ? CAL.checkText() + ' Check it' : 'Calibrate the screen') + ' in the box below the chart, so the letters are the right size. Then press Start.';
+	}
+
+	function endRun() {
+		run = null;
+		answers.hidden = true;
+		root.classList.remove('is-running');
+	}
+
 	function start() {
+		CAL.refresh();
+		if (!CAL.valid()) {
+			endRun();
+			if (U.isFullscreen()) { U.exitFullscreen(); }
+			redraw();
+			calBox.open = true;
+			calBox.scrollIntoView({ block: 'center' });
+			$('#sc-slider').focus({ preventScroll: true });
+			U.status(statusEl, 'No score yet. ' + needCal(), 'bad');
+			return;
+		}
 		var s = size(), maxCss = s.h * 0.85;
 		var lines = LINES.filter(function (x) { return fits(x, maxCss); });
 		if (!lines.length) { U.status(statusEl, 'No line fits this screen at this distance. Choose a shorter distance or use full screen.', 'bad'); return; }
-		run = { lines: lines, li: 0, shown: 0, right: 0, wrong: 0, passed: null, prev: '' };
+		run = { lines: lines, li: 0, shown: 0, right: 0, wrong: 0, passed: null, prev: '', density: CAL.ppi() * dpr() };
 		root.classList.add('is-running');
 		answers.hidden = false;
 		startBtn.textContent = 'Restart';
@@ -84,6 +106,7 @@
 	}
 
 	function answer(dir) {
+		CAL.refresh(); // stops the run if the window has moved to another screen
 		if (!run) { return; }
 		if (dir === run.dir) { run.right++; } else { run.wrong++; }
 		run.shown++;
@@ -165,6 +188,7 @@
 			shown++;
 		});
 		lineEl.textContent = shown ? 'Letter chart for ' + distSel.options[distSel.selectedIndex].text : 'No line fits: change the distance';
+		if (!CAL.valid()) { U.status(statusEl, 'Preview only. ' + needCal().replace(' Then press Start.', ''), 'bad'); return; }
 		U.status(statusEl, 'Stand at the chosen distance, cover one eye and read each line aloud to a helper. Your acuity is the smallest line you read with no more than two mistakes.', '');
 	}
 
@@ -174,7 +198,7 @@
 		var s = clear(size());
 		var x = 20, h = letterPx(x);
 		drawE(s.w / 2, s.h / 2, Math.max(h, 5 / s.r), 'right', s.r);
-		lineEl.textContent = 'A 20/20 E at ' + distSel.options[distSel.selectedIndex].text + ' is ' + (h / CAL.pxPerMm()).toFixed(1) + ' mm tall';
+		lineEl.textContent = 'A 20/20 E at ' + distSel.options[distSel.selectedIndex].text + ' is ' + (h / CAL.pxPerMm()).toFixed(1) + ' mm tall' + (CAL.valid() ? '' : ' (preview: screen not calibrated)');
 	}
 
 	U.$$('[data-et-mode]', root).forEach(function (b) {
@@ -200,13 +224,21 @@
 	});
 	startBtn.addEventListener('click', start);
 	distSel.addEventListener('change', function () { run = null; answers.hidden = true; redraw(); });
-	CAL.onChange(redraw);
+	CAL.onChange(function () {
+		// Zooming keeps the letters the same physical size, so a run goes on. Any other change makes it unreliable.
+		var stopped = run && (!CAL.valid() || Math.abs(CAL.ppi() * dpr() / run.density - 1) > 0.01);
+		if (stopped) { endRun(); }
+		redraw();
+		if (mode === 'chart' || run) { return; }
+		if (!CAL.valid()) { U.status(statusEl, (stopped ? 'Test stopped. ' : '') + needCal(), 'bad'); }
+		else { U.status(statusEl, (stopped ? 'Test stopped because the calibration changed. ' : 'Calibrated. ') + 'Choose your distance and press Start.', stopped ? '' : 'ok'); }
+	});
 	stage.addEventListener('tn:fullscreen', function () { setTimeout(redraw, 60); });
 	['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(redraw, 60); }); });
 	var lastW = 0;
 	window.addEventListener('resize', function () { if (Math.abs(stage.clientWidth - lastW) > 10) { lastW = stage.clientWidth; redraw(); } });
 
 	if (window.innerWidth < 700) { distSel.value = '400'; }
-	if (!CAL.calibrated()) { U.status(statusEl, 'Calibrate first (below the chart) so the letters are the right size, then choose your distance and press Start.', 'bad'); }
+	if (!CAL.valid()) { U.status(statusEl, needCal(), 'bad'); }
 	redraw();
 }());

@@ -49,7 +49,7 @@ return array(
 <p class="tool-status" id="et-status" aria-live="polite">Calibrate the screen, choose your distance and press Start.</p>
 <p class="notice notice--warn">Screening only: an online eye test is not an eye examination and cannot check eye health or give a prescription.</p>',
 	'howto'          => array(
-		'Open <strong>Calibrate to your screen</strong> and match a bank card (or enter your screen size). Without this the letters are the wrong size and the score is meaningless.',
+		'Open <strong>Calibrate to your screen</strong> and match a bank card (or enter your screen size). Without this the letters are the wrong size, so the test does not start until it is done.',
 		'Choose the distance you will sit or stand from the screen and measure it with a tape: 3 m (10 ft) or more on a computer or TV, 40 cm on a phone. Use <strong>Full screen</strong> for the far distances.',
 		'Keep your glasses or contact lenses on if you wear them for distance. Cover your left eye with your palm (do not press) and press <strong>Start</strong> with <strong>Right eye</strong> selected.',
 		'For each E, press the arrow for the way its arms point, on the keyboard or the buttons. A helper can press for you. If you cannot tell, press <strong>Can\'t tell</strong>; do not lean closer.',
@@ -83,7 +83,7 @@ return array(
 		),
 	),
 	'fixes'          => array(
-		array( 'The letters look too big or too small', 'Calibrate with a bank card and keep browser zoom at 100% (Ctrl+0 or Cmd+0). Measure the distance from your eyes to the screen with a tape, not by guessing.' ),
+		array( 'The letters look too big or too small', 'Calibrate with a bank card, and do it again after moving the page to another monitor: a browser cannot tell two monitors of the same resolution and scaling apart. In Safari keep zoom at 100% (Cmd+0). Measure the distance from your eyes to the screen with a tape, not by guessing.' ),
 		array( 'I cannot reach the keyboard from 3 meters', 'Ask a helper to press the arrows while you call out the direction, use a wireless keyboard, or use the phone setting at 40 cm.' ),
 		array( 'The smallest lines are skipped', 'Your screen does not have enough pixels for them at this distance. Move further away and choose the longer distance, or use a screen with a higher resolution.' ),
 		array( 'My result is worse than at the optician', 'Screen glare, low brightness, a dirty screen, tired eyes or the wrong distance all lower the score. Test in a well lit room with the screen at full brightness.' ),
@@ -99,5 +99,5 @@ return array(
 	),
 	'disclaimer'     => 'Medical disclaimer: this online eye test is for information and screening only. It is not an eye examination, cannot detect eye disease and does not give a prescription. Its accuracy depends on your screen calibration, distance and lighting. If you notice blurred vision, any change in your sight, or eye pain, see an optometrist or eye doctor.',
 	'related'        => array( 'astigmatism-test', 'red-green-color-blind-test', 'color-vision-test', 'blind-spot-test', 'online-ruler', 'screen-size' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

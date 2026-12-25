@@ -122,7 +122,7 @@
 		outW.textContent = (b - a).toFixed(1) + '°';
 		frame(null, false);
 		var mid = (a + b) / 2, ok = mid > 12 && mid < 19 && b - a > 3 && b - a < 9;
-		var note = CAL.calibrated() ? '' : ' The screen is not calibrated, so the angles assume 96 px per inch and may be off.';
+		var note = CAL.valid() ? '' : CAL.calibrated() ? ' ' + CAL.checkText() + ' Check it with a bank card, because the angles may be off.' : ' The screen is not calibrated, so the angles assume 96 px per inch and may be off.';
 		U.status(statusEl, (eye === 'right' ? 'Right' : 'Left') + ' eye: blind spot from ' + a.toFixed(1) + '° to ' + b.toFixed(1) + '°. ' + (ok ? 'That is in the normal range.' : 'That is outside the usual 12-18°. Check your distance and calibration and repeat; if it stays different, mention it to an optometrist.') + note, ok ? 'ok' : '');
 	}
 

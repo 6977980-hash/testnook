@@ -1,9 +1,9 @@
-/* Online ruler: canvas ruler in cm/mm or inches at a calibrated pixels-per-inch (bank card, screen diagonal or fine tune), stored in localStorage; drag to measure. */
+/* Online ruler: canvas ruler in cm/mm or inches at a calibrated pixels-per-inch (bank card, screen diagonal or fine tune), stored by the shared calibration (screen-cal.js); drag to measure. */
 (function () {
 	'use strict';
 	var root = document.querySelector('[data-tool="online-ruler"]');
 	if (!root) { return; }
-	var U = window.TNUtil;
+	var U = window.TNUtil, CAL = window.TNScreenCal;
 	var $ = function (s) { return root.querySelector(s); };
 
 	var stage = $('#rl-stage'), wrap = $('#rl-wrap'), canvas = $('#rl-canvas'), cx = canvas.getContext('2d');
@@ -12,19 +12,14 @@
 	var calState = $('#rl-cal-state'), card = $('#rl-card'), cardSlider = $('#rl-card-slider'), diagIn = $('#rl-diag'), resEl = $('#rl-res');
 	var unitSel = U.$$('[data-rl-unit]', root);
 
-	var KEY = 'tn-ruler-ppi';
 	var CARD_MM = 85.6;
-	var ppi = 96, unit = 'cm', vertical = false, calibrated = false, dragStart = null, dragEnd = null;
+	var ppi = CAL.ppi(), unit = 'cm', vertical = false, calibrated = CAL.calibrated(), dragStart = null, dragEnd = null;
 	var PAD = 12;          // px before the zero mark (same as draw())
 	var showIn = null;     // "Show a length" target in inches, or null
 	var showEl = $('#rl-show'), showMsg = $('#rl-show-msg');
 
-	try { var saved = parseFloat(localStorage.getItem(KEY)); if (saved > 20 && saved < 1000) { ppi = saved; calibrated = true; } } catch (e) { /* private mode */ }
-
-	function save() {
-		try { localStorage.setItem(KEY, ppi.toFixed(2)); } catch (e) { /* ignore */ }
-		calibrated = true;
-	}
+	// Saves the new value (or clears it with null); the change listener below redraws.
+	function save(v, src) { if (v === null) { CAL.reset(); } else { CAL.set(v, src); } }
 
 	function pxPerUnit() { return unit === 'cm' ? ppi / 2.54 : ppi; }
 
@@ -90,7 +85,7 @@
 
 		ppiEl.textContent = Math.round(ppi);
 		ppcmEl.textContent = (ppi / 2.54).toFixed(1);
-		calState.textContent = calibrated ? '(calibrated: ' + Math.round(ppi) + ' px per inch)' : '(not calibrated: using the browser\'s default 96 px per inch)';
+		calState.textContent = CAL.checkText() ? '(check again: ' + Math.round(ppi) + ' px per inch saved earlier)' : calibrated ? '(calibrated: ' + Math.round(ppi) + ' px per inch)' : '(not calibrated: using the browser\'s default 96 px per inch)';
 		card.style.width = (CARD_MM / 25.4 * ppi) + 'px';
 		card.style.height = (53.98 / 25.4 * ppi) + 'px';
 		cardSlider.value = Math.round(CARD_MM / 25.4 * ppi);
@@ -212,8 +207,7 @@
 		card.style.height = (w * 53.98 / CARD_MM) + 'px';
 	});
 	$('#rl-card-apply').addEventListener('click', function () {
-		ppi = Number(cardSlider.value) / (CARD_MM / 25.4);
-		save(); draw();
+		save(Number(cardSlider.value) / (CARD_MM / 25.4), 'card');
 		U.status(statusEl, 'Calibrated from a bank card: ' + Math.round(ppi) + ' pixels per inch. Saved in this browser.', 'ok');
 	});
 	// Calibration: screen diagonal
@@ -225,23 +219,20 @@
 	$('#rl-diag-apply').addEventListener('click', function () {
 		var d = parseFloat(diagIn.value);
 		if (!(d > 2 && d < 120)) { U.status(statusEl, 'Enter the screen diagonal in inches, for example 15.6 or 27.', 'bad'); return; }
+		if (CAL.zoomed()) { U.status(statusEl, CAL.ZOOMED_TEXT, 'bad'); return; }
 		var w = screen.width, h = screen.height;
 		var diagCss = Math.sqrt(w * w + h * h);
-		ppi = diagCss / d; // CSS px per inch (devicePixelRatio already applied by the browser)
-		save(); draw();
+		save(diagCss / d, 'diag'); // CSS px per inch (devicePixelRatio already applied by the browser)
 		U.status(statusEl, 'Calibrated from a ' + d + ' inch screen: ' + Math.round(ppi) + ' pixels per inch. Check with a card or ruler if display scaling is unusual.', 'ok');
 	});
 	U.$$('[data-rl-adj]', root).forEach(function (b) {
 		b.addEventListener('click', function () {
-			ppi *= 1 + Number(b.getAttribute('data-rl-adj')) / 100;
-			save(); draw();
+			save(ppi * (1 + Number(b.getAttribute('data-rl-adj')) / 100), 'card');
 			U.status(statusEl, 'Adjusted to ' + ppi.toFixed(1) + ' pixels per inch.', '');
 		});
 	});
 	$('#rl-cal-reset').addEventListener('click', function () {
-		ppi = 96; calibrated = false;
-		try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-		draw();
+		save(null);
 		U.status(statusEl, 'Calibration cleared. The ruler assumes 96 pixels per inch again.', '');
 	});
 
@@ -250,8 +241,19 @@
 	stage.addEventListener('tn:fullscreen', function () { setTimeout(draw, 50); });
 	document.addEventListener('fullscreenchange', function () { setTimeout(draw, 50); });
 	new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+	function savedStatus() {
+		if (!calibrated) { return; }
+		var why = CAL.checkText();
+		U.status(statusEl, why ? why + ' Hold a bank card against the box under "Calibrate for exact size" to check it.' : 'Using your saved calibration: ' + Math.round(ppi) + ' pixels per inch.', why ? 'bad' : 'ok');
+	}
+	CAL.onChange(function () {
+		ppi = CAL.ppi();
+		calibrated = CAL.calibrated();
+		draw();
+		savedStatus();
+	});
 	draw();
-	if (calibrated) { U.status(statusEl, 'Using your saved calibration: ' + Math.round(ppi) + ' pixels per inch.', 'ok'); }
+	savedStatus();
 	var q = null;
 	try { q = new URLSearchParams(location.search).get('show'); } catch (e) { /* ignore */ }
 	if (q !== null) { showEl.value = q; show(q, true); }

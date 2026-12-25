@@ -42,7 +42,7 @@ return array(
 		'Remove any case edge that covers the screen and wipe the screen clean. Press <strong>Full screen</strong> so the test reaches the edges and corners.',
 		'In <strong>Draw</strong> mode, drag one finger slowly across the screen in straight lines, top to bottom and left to right. Every line should be smooth and unbroken.',
 		'Put two, three, four and then all five fingers down at once. Each finger gets its own color and number, and <strong>Max at once</strong> shows how many touches your screen tracks.',
-		'Switch to <strong>Grid</strong> and swipe over every square. Squares turn green when they respond; any square that stays gray after several tries is a dead zone.',
+		'Switch to <strong>Grid</strong> and swipe over every square. Squares turn green when they respond; go over striped squares again slowly, because your finger crossed them too fast to be sure. Any square that stays gray or striped after several tries is a dead zone. A dead spot smaller than a square can be missed.',
 		'Press <strong>Clear</strong> to start over, and repeat with a stylus if you use one.',
 	),
 	'howto_title'    => 'How to test your touch screen',
@@ -81,5 +81,5 @@ return array(
 		array( 'Does this touch screen test work with a stylus?', 'Yes. Pens and styluses are detected and shown as Stylus, so you can check their accuracy the same way.' ),
 	),
 	'related'        => array( 'dead-pixel-test', 'vibration-test', 'speaker-cleaner', 'camera-test', 'what-phone-do-i-have', 'burn-in-test' ),
-	'updated'        => '2026-10-28',
+	'updated'        => '2026-12-25',
 );

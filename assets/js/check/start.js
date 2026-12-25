@@ -6,6 +6,8 @@
 	var U = window.TNUtil;
 	var setup = U.$('[data-dc-setup]', root), startBtn = U.$('[data-dc-start]', root), again = U.$('[data-dc-again]', root), statusEl = U.$('[data-dc-status]', root), count = U.$('[data-dc-count]', root);
 	var choice = { device: 'pc', mode: 'quick' };
+	var NAMES = { pc: 'laptop or PC', phone: 'phone or tablet' };
+	var asking = false;
 	var KEY = 'tn-check';
 
 	function saved() {
@@ -15,13 +17,28 @@
 		} catch (e) { return null; }
 	}
 
-	/* A saved run is only continued for the same device and purpose; any other choice starts a new one. */
+	/* A saved run goes on for the same device. Another purpose keeps its results and only adds or leaves out the list by hand. */
 	function match() {
 		var s = saved();
-		return s && s.device === choice.device && s.mode === choice.mode ? s : null;
+		if (!s || s.device !== choice.device) { return null; }
+		if (s.mode !== choice.mode) {
+			s.mode = choice.mode;
+			s.single = false;
+			if (s.mode === 'used' && s.view === 'report') { s.view = 'hand'; } else if (s.mode === 'quick' && s.view === 'hand') { s.view = 'report'; }
+		}
+		return s;
+	}
+
+	/* Results of the other device, which a new check would delete. */
+	function other() {
+		var s = saved();
+		return s && s.device !== choice.device && Object.keys(s.r).length ? s : null;
 	}
 
 	function paint() {
+		asking = false;
+		U.status(statusEl, '', '');
+		again.textContent = 'Start over';
 		U.$$('[data-dc-set]', setup).forEach(function (b) {
 			var p = b.getAttribute('data-dc-set').split(':');
 			b.setAttribute('aria-pressed', choice[p[0]] === p[1] ? 'true' : 'false');
@@ -45,14 +62,32 @@
 		});
 	});
 
+	function ask(s) {
+		asking = true;
+		U.status(statusEl, 'You have saved results for a ' + NAMES[s.device] + '. Starting a new check deletes them.', '');
+		startBtn.textContent = 'Delete and start';
+		again.textContent = 'Keep my results';
+		again.hidden = false;
+	}
+
 	again.addEventListener('click', function () {
+		var s = asking && other();
+		if (s) {
+			choice.device = s.device;
+			choice.mode = s.mode;
+			paint();
+			startBtn.focus();
+			return;
+		}
 		try { sessionStorage.removeItem(KEY); } catch (e) { /* private mode */ }
 		paint();
 		startBtn.focus();
 	});
 
-	startBtn.addEventListener('click', function () {
+	startBtn.addEventListener('click', function (e) {
 		if (startBtn.disabled) { return; }
+		if (asking && e.detail > 1) { return; } // the second half of a double click is not an answer
+		if (!asking && other()) { ask(other()); return; }
 		var open = function () {
 			startBtn.disabled = false;
 			U.status(statusEl, '', '');

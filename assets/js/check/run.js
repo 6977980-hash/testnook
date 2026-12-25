@@ -6,13 +6,16 @@
  * It draws into box and is stopped by the runner when the visitor leaves the
  * step. api:
  *   auto(status, detail)  a result the browser measured or ran into
- *   info(detail)          the detail saved if the visitor answers now
+ *   info(detail, part)    the detail saved if the visitor answers now; part = true
+ *                         when only some of it was tried (saved as Partly tested)
  *   canPass(bool)         turns the "Looks fine" button on
  *   status(text, type)    the live status line
  *   stream(constraints, what, ok, fail)  camera / microphone; the runner stops
  *                         every stream, also one that arrives after leaving
  *   overlay(el, onClose)  full-screen layer; returns its close function
  *   busy(bool)            true while sound plays, so a hidden page stops it
+ *   focus(node)           moves the focus to node, or to the status line, if it
+ *                         would otherwise be lost with a hidden or disabled button
  *
  * Results live in sessionStorage only. Nothing here calls the network except
  * loading the module files.
@@ -28,11 +31,16 @@
 	var STATUS = {
 		passed: ['Passed (measured)', 'ok'],
 		fine: ['Looks fine (you checked)', 'ok'],
+		partial: ['Partly tested', 'warn'],
 		problem: ['Problem', 'bad'],
 		blocked: ['Permission blocked', 'warn'],
 		unsupported: ['Not supported', 'warn'],
-		none: ['Not tested', '']
+		none: ['Not tested', ''],
+		na: ['Not on this device', '']
 	};
+	/* Results somebody measured or judged: a retest that could not run never replaces them. */
+	var REAL = { passed: 1, fine: 1, partial: 1, problem: 1 };
+	var HIDDEN = 'Stopped because the page was hidden. Start it again when you are ready.';
 	var DEVICE = { pc: 'Laptop or PC', phone: 'Phone or tablet' };
 
 	/* [slug, link text]: tool = the full test, fix = a guide for when it fails. */
@@ -41,18 +49,18 @@
 			{ id: 'keys', kind: 'keys', name: 'Keyboard', how: 'Press each key once. It turns green when the browser receives it. Press Tab to leave the keyboard area.', tool: ['keyboard-tester', 'Keyboard tester'], fix: ['keyboard-key-not-working', 'Fix a key that does not work'] },
 			{ id: 'pointer', kind: 'pointer', name: 'Touchpad or mouse', how: 'In the box, click, right click (two fingers on most touchpads) and scroll both ways.', tool: ['mouse-tester', 'Mouse tester'] },
 			{ id: 'screen', kind: 'screen', name: 'Screen', how: 'Six plain colors fill the screen, one at a time. Look for dots, lines, stains or uneven patches. You change the color; nothing flashes by itself.', tool: ['monitor-check', 'Guided monitor check'], fix: ['dead-pixel-vs-stuck-pixel', 'Dead or stuck pixel?'] },
-			{ id: 'sound', kind: 'sound', name: 'Speakers', how: 'Play each side at a normal volume. The left tone should come from the left, the right tone from the right, both without buzzing.', tool: ['sound-test', 'Sound test'] },
+			{ id: 'sound', kind: 'sound', na: true, name: 'Speakers', how: 'Play each side at a normal volume. The left tone should come from the left, the right tone from the right, both without buzzing.', tool: ['sound-test', 'Sound test'] },
 			{ id: 'mic', kind: 'mic', name: 'Microphone', how: 'Start the microphone and speak for a few seconds. The sound is measured on this device and never recorded.', tool: ['mic-test', 'Mic test'], fix: ['microphone-not-working', 'Fix a microphone that does not work'] },
-			{ id: 'camera', kind: 'camera', name: 'Webcam', how: 'Start the camera and look at the picture. It is shown only to you.', tool: ['webcam-test', 'Webcam test'], fix: ['webcam-not-working', 'Fix a webcam that does not work'] }
+			{ id: 'camera', kind: 'camera', na: true, name: 'Webcam', how: 'Start the camera and look at the picture. It is shown only to you.', tool: ['webcam-test', 'Webcam test'], fix: ['webcam-not-working', 'Fix a webcam that does not work'] }
 		],
 		phone: [
-			{ id: 'touch', kind: 'touch', name: 'Touch screen', how: 'Drag one finger over the whole screen until every square is green. Squares that stay empty point to a dead zone.', tool: ['touch-screen-test', 'Touch screen test'] },
+			{ id: 'touch', kind: 'touch', name: 'Touch screen', how: 'Drag one finger over the whole screen until every square is green. Go over striped squares again slowly. Squares that stay empty point to a dead zone; a spot smaller than a square can be missed.', tool: ['touch-screen-test', 'Touch screen test'] },
 			{ id: 'multi', kind: 'multi', name: 'Multi-touch', how: 'Put two or more fingers in the box at the same time.', tool: ['touch-screen-test', 'Touch screen test'] },
 			{ id: 'screen', kind: 'screen', name: 'Screen', how: 'Six plain colors fill the screen, one at a time. Look for dots, lines, stains or ghost images. You change the color; nothing flashes by itself.', tool: ['dead-pixel-test', 'Dead pixel test'], fix: ['dead-pixel-vs-stuck-pixel', 'Dead or stuck pixel?'] },
-			{ id: 'sound', kind: 'sound', name: 'Speaker', how: 'Turn the volume up and silent mode off, then play the tones. They should be clear, without crackling.', tool: ['sound-test', 'Sound test'], fix: ['how-to-clean-phone-speaker', 'Clean a phone speaker'] },
+			{ id: 'sound', kind: 'sound', oneSpeaker: true, name: 'Speaker', how: 'Turn the volume up and silent mode off, then play the tones. They should be clear, without crackling.', tool: ['sound-test', 'Sound test'], fix: ['how-to-clean-phone-speaker', 'Clean a phone speaker'] },
 			{ id: 'mic', kind: 'mic', name: 'Microphone', how: 'Start the microphone and speak for a few seconds. The sound is measured on this device and never recorded.', tool: ['mic-test', 'Mic test'], fix: ['microphone-not-working', 'Fix a microphone that does not work'] },
-			{ id: 'front', kind: 'camera', facing: 'user', name: 'Front camera', how: 'Start the front camera and look at the picture. It is shown only to you.', tool: ['camera-test', 'Camera test'] },
-			{ id: 'back', kind: 'camera', facing: 'environment', name: 'Back camera', how: 'Start the back camera and point it at something with detail. The picture is shown only to you.', tool: ['camera-test', 'Camera test'] }
+			{ id: 'front', kind: 'camera', facing: 'user', na: true, name: 'Front camera', how: 'Start the front camera and look at the picture. It is shown only to you.', tool: ['camera-test', 'Camera test'] },
+			{ id: 'back', kind: 'camera', facing: 'environment', na: true, name: 'Back camera', how: 'Start the back camera and point it at something with detail. The picture is shown only to you.', tool: ['camera-test', 'Camera test'] }
 		]
 	};
 
@@ -78,8 +86,8 @@
 		phone: 'A browser cannot check battery wear, water resistance, call quality, buttons, the charging port, fingerprint or face unlock, or liquid damage.'
 	};
 
-	var T = window.TNCheck = { mods: {}, add: function (kind, fn) { T.mods[kind] = fn; } };
-	var st = null, onClose = null, run = null, single = false, loading = {};
+	var T = window.TNCheck = { mods: {}, HIDDEN: HIDDEN, add: function (kind, fn) { T.mods[kind] = fn; } };
+	var st = null, onClose = null, run = null, loading = {};
 
 	function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } }
 
@@ -114,6 +122,7 @@
 		if (!run) { return; }
 		var r = run;
 		run = null;
+		r.keep();
 		if (r.closeOverlay) { r.closeOverlay(); }
 		if (r.stop) { try { r.stop(); } catch (e) { /* already stopped */ } }
 		r.streams.forEach(stopStream);
@@ -133,8 +142,10 @@
 		s.addEventListener('error', function () { delete loading[file]; s.remove(); bad(); });
 	}
 
-	function record(id, s, d) {
+	/* note: why a later retest could not run; the earlier result stays. */
+	function record(id, s, d, note) {
 		st.r[id] = { s: s, d: d || '' };
+		if (note) { st.r[id].n = note; }
 		st.t = Date.now();
 		save();
 	}
@@ -142,14 +153,14 @@
 	/* ---------- One step ---------- */
 	function show(i, message, moveFocus) {
 		leave();
-		var step = steps()[i], prev = st.r[step.id];
+		var step = steps()[i], prev = st.r[step.id], single = !!st.single;
 		st.view = 'step';
 		st.i = i;
 		save();
 
-		var me = run = { streams: [], stop: null, closeOverlay: null, busy: false };
+		var me = run = { streams: [], stop: null, closeOverlay: null, busy: false, keep: keep };
 		var alive = function () { return run === me; };
-		var detail = '';
+		var detail = '', part = false, answered = false;
 
 		box.innerHTML = '';
 		var head = el('div', 'dc-head'), title = el('h3', 'dc-title', step.name);
@@ -162,6 +173,7 @@
 		var stage = el('div', 'dc-stage');
 		var status = el('p', 'tool-status');
 		status.setAttribute('role', 'status');
+		status.tabIndex = -1;
 		var fine = btn('Looks fine', '', function () { answer('fine'); });
 		var bad = btn('Problem', 'btn-danger', function () { answer('problem'); });
 		var next = btn('', '', function () { forward(); });
@@ -172,16 +184,31 @@
 		[fine, bad, next].forEach(function (b) { foot.appendChild(b); });
 		var side = el('p', 'dc-side');
 		side.appendChild(link(step.tool));
-		if (!single) {
-			side.appendChild(document.createTextNode(' \u00b7 '));
-			var end = el('button', 'link-btn', 'Stop here and see the report');
-			end.type = 'button';
-			end.addEventListener('click', function () { report(true); });
-			side.appendChild(end);
-		}
+		if (step.na) { sideButton(STATUS.na[0], function () { answer('na'); }); }
+		if (!single) { sideButton('Stop here and see the report', function () { report(true); }); }
 		[head, bar, el('p', 'dc-how', step.how), stage, status, foot, side].forEach(function (n) { box.appendChild(n); });
 
-		function answer(s) { record(step.id, s, detail); forward(); }
+		function sideButton(text, fn) {
+			var b = el('button', 'link-btn', text);
+			b.type = 'button';
+			b.addEventListener('click', fn);
+			side.appendChild(document.createTextNode(' \u00b7 '));
+			side.appendChild(b);
+		}
+		function answer(s) {
+			answered = true;
+			if (s === 'fine' && part) {
+				record(step.id, 'partial', detail + ' You saw no problem in the part you tested.');
+			} else {
+				record(step.id, s, s === 'na' ? '' : detail);
+			}
+			forward();
+		}
+		/* Leaving without an answer: what was tried so far is still worth a line, but never replaces a full result. */
+		function keep() {
+			var r = st.r[step.id];
+			if (part && !answered && !(r && REAL[r.s] && r.s !== 'partial')) { record(step.id, 'partial', detail); }
+		}
 		function forward() {
 			if (single || i === steps().length - 1) { if (!single && list().length) { hand(true); } else { report(true); } } else { show(i + 1, '', true); }
 		}
@@ -194,13 +221,18 @@
 		var api = {
 			alive: alive,
 			status: function (t, type) { if (alive()) { U.status(status, t, type); } },
-			info: function (d) { detail = d; },
+			info: function (d, p) { detail = d; part = !!p; },
 			canPass: function (on) { if (alive()) { fine.disabled = !on; } },
 			busy: function (on) { me.busy = on; },
+			focus: function (node) {
+				var a = document.activeElement;
+				if (alive() && (!a || a === document.body || a === status || stage.contains(a))) { (node || status).focus({ preventScroll: true }); }
+			},
 			auto: function (s, d) {
 				if (!alive()) { return; }
-				detail = s === 'passed' ? d : detail;
-				record(step.id, s, d);
+				var r = st.r[step.id];
+				if (s === 'passed') { detail = d; part = false; }
+				if (s !== 'passed' && r && REAL[r.s]) { record(step.id, r.s, r.d, d); } else { record(step.id, s, d); }
 				bar.children[i].classList.add('is-done');
 				paintNext();
 			},
@@ -214,6 +246,7 @@
 				}
 				md.getUserMedia(constraints).then(function (s) {
 					if (!alive()) { stopStream(s); return; }
+					if (document.hidden) { stopStream(s); restart(); return; }
 					me.streams.push(s);
 					me.busy = true;
 					ok(s);
@@ -244,7 +277,14 @@
 					if (closed) { document.body.classList.remove('has-pseudo-fs'); return; }
 					if (!e.detail.on) { shut(); }
 				}
-				function onKey(e) { if (e.key === 'Escape') { shut(); } }
+				function onKey(e) {
+					if (e.key === 'Escape') { shut(); return; }
+					if (e.key !== 'Tab') { return; }
+					// The page behind the layer cannot be seen, so Tab goes round the buttons of the layer.
+					var b = U.$$('button', layer), at = b.indexOf(document.activeElement);
+					e.preventDefault();
+					b[e.shiftKey ? (at > 0 ? at : b.length) - 1 : (at + 1) % b.length].focus();
+				}
 				function shut() {
 					if (closed) { return; }
 					closed = true;
@@ -253,7 +293,7 @@
 					document.removeEventListener('keydown', onKey);
 					if (entered || layer.classList.contains('is-pseudo-fs')) { U.exitFullscreen(); }
 					layer.remove();
-					if (alive()) { done(); }
+					if (alive()) { done(); api.focus(U.$('.btn-primary', stage)); }
 				}
 				['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, onChange); });
 				layer.addEventListener('tn:fullscreen', onPseudo);
@@ -294,7 +334,7 @@
 	/* ---------- Used mode: checklist by hand ---------- */
 	function hand(moveFocus) {
 		leave();
-		single = false;
+		st.single = false;
 		st.view = 'hand';
 		save();
 		box.innerHTML = '';
@@ -312,7 +352,7 @@
 			var p = el('p', 'dc-how', it.how + ' ');
 			if (it.tool) { p.appendChild(link(it.tool)); }
 			li.appendChild(p);
-			[['fine', 'Looks fine'], ['problem', 'Problem']].forEach(function (v) {
+			[['fine', 'Looks fine'], ['problem', 'Problem'], ['na', STATUS.na[0]]].forEach(function (v) {
 				var b = el('button', '', v[1]);
 				b.type = 'button';
 				b.setAttribute('data-v', v[0]);
@@ -341,28 +381,31 @@
 	function rows() {
 		return steps().concat(list()).map(function (it) {
 			var r = st.r[it.id] || { s: 'none', d: '' };
-			return { it: it, s: r.s, label: STATUS[r.s][0], d: r.d, hand: !it.kind };
+			return { it: it, s: r.s, label: STATUS[r.s][0], d: r.n ? (r.d ? r.d + ' ' : '') + 'Last retest: ' + r.n : r.d, hand: !it.kind };
 		});
 	}
 	function counts(all) {
 		var n = {};
 		all.forEach(function (r) { n[r.s] = (n[r.s] || 0) + 1; });
 		var out = [];
-		[['problem', n.problem === 1 ? 'problem' : 'problems'], ['passed', 'passed (measured)'], ['fine', 'fine by your own check'], ['blocked', 'blocked by permission'], ['unsupported', 'not supported'], ['none', 'not tested']].forEach(function (k) { if (n[k[0]]) { out.push(n[k[0]] + ' ' + k[1]); } });
+		[['problem', n.problem === 1 ? 'problem' : 'problems'], ['passed', 'passed (measured)'], ['fine', 'fine by your own check'], ['partial', 'partly tested'], ['blocked', 'blocked by permission'], ['unsupported', 'not supported'], ['none', 'not tested'], ['na', 'not on this device']].forEach(function (k) { if (n[k[0]]) { out.push(n[k[0]] + ' ' + k[1]); } });
 		return out.join(', ') + '.';
 	}
 	function verdict(all) {
 		var bad = all.filter(function (r) { return r.s === 'problem'; }).length;
 		var ran = all.filter(function (r) { return STATUS[r.s][1] === 'ok'; }).length;
+		var part = all.filter(function (r) { return r.s === 'partial'; }).length;
+		var there = all.filter(function (r) { return r.s !== 'na'; }).length;
 		if (bad) { return 'Look at the ' + (bad === 1 ? 'problem' : 'problems') + ' below first.'; }
-		if (!ran) { return 'Nothing was tested yet, so this report says nothing about the device.'; }
-		return ran === all.length ? 'No problem was found in these checks.' : 'No problem was found in the checks you ran. The rest is still open.';
+		if (!ran && !part) { return 'Nothing was tested yet, so this report says nothing about the device.'; }
+		if (part) { return 'No problem was found in the parts you tested, but not everything was covered.'; }
+		return ran === there ? 'No problem was found in these checks.' : 'No problem was found in the checks you ran. The rest is still open.';
 	}
 	function facts() {
 		return [
 			['Date', new Date(st.t || Date.now()).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })],
 			['Device', DEVICE[st.device] + ' (chosen by the user)'],
-			['Screen, as the browser reports it', screen.width + ' x ' + screen.height + ' at ' + (Math.round((window.devicePixelRatio || 1) * 100) / 100) + 'x scaling']
+			['Screen size in the browser', screen.width + ' x ' + screen.height + ', pixel ratio ' + (Math.round((window.devicePixelRatio || 1) * 100) / 100) + ' (includes browser zoom and system scaling)']
 		];
 	}
 	function text() {
@@ -376,7 +419,7 @@
 
 	function report(moveFocus) {
 		leave();
-		single = false;
+		st.single = false;
 		st.view = 'report';
 		save();
 		box.innerHTML = '';
@@ -399,16 +442,16 @@
 			li.appendChild(line);
 			if (r.d) { li.appendChild(el('p', 'dc-detail', r.d)); }
 			var act = el('p', 'dc-act');
-			var again = el('button', 'link-btn', r.s === 'none' ? 'Check now' : 'Check again');
+			var again = el('button', 'link-btn', r.s === 'none' || r.s === 'na' ? 'Check now' : 'Check again');
 			again.type = 'button';
 			again.setAttribute('aria-label', again.textContent + ': ' + r.it.name);
 			again.addEventListener('click', function () {
 				if (r.hand) { hand(true); return; }
-				single = true;
+				st.single = true;
 				show(steps().indexOf(r.it), '', true);
 			});
 			act.appendChild(again);
-			if (STATUS[r.s][1] !== 'ok') { [r.it.tool, r.s === 'problem' ? r.it.fix : null].forEach(function (p) { if (p) { act.appendChild(link(p)); } }); }
+			if (STATUS[r.s][1] !== 'ok' && r.s !== 'na') { [r.it.tool, r.s === 'problem' ? r.it.fix : null].forEach(function (p) { if (p) { act.appendChild(link(p)); } }); }
 			li.appendChild(act);
 			ul.appendChild(li);
 		});
@@ -436,7 +479,6 @@
 	/* ---------- Open, close, page hidden ---------- */
 	function close() {
 		leave();
-		single = false;
 		box.innerHTML = '';
 		box.hidden = true;
 		setup.hidden = false;
@@ -449,11 +491,11 @@
 		st = o.resume || { v: 1, device: o.device, mode: o.mode, i: 0, r: {}, view: 'step', t: 0 };
 		setup.hidden = true;
 		box.hidden = false;
-		single = false;
 		if (st.view === 'report') { report(true); } else if (st.view === 'hand') { hand(true); } else { show(steps()[st.i] ? st.i : 0, '', true); }
 	};
 
-	function hide() { if (run && run.busy) { show(st.i, 'Stopped because the page was hidden. Start it again when you are ready.', false); } }
+	function restart() { show(st.i, HIDDEN, box.contains(document.activeElement)); }
+	function hide() { if (run && run.busy) { restart(); } }
 	document.addEventListener('visibilitychange', function () { if (document.hidden) { hide(); } });
 	window.addEventListener('pagehide', function () { if (run) { show(st.i, '', false); } });
 }());

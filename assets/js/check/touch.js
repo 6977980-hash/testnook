@@ -17,44 +17,85 @@
 
 		function start() {
 			var layer = el('div', 'dc-grid'), pill = el('div', 'dc-pill'), left = el('span', '', 'Cover every square');
-			var w = window.innerWidth, h = window.innerHeight, size = Math.min(w, h) > 600 ? 64 : 48;
-			var cols = Math.max(5, Math.round(w / size)), rows = Math.max(5, Math.round(h / size)), total = cols * rows, done = 0, cells = [], last = {};
-			layer.style.gridTemplate = 'repeat(' + rows + ', 1fr) / repeat(' + cols + ', 1fr)';
-			for (var i = 0; i < total; i++) { cells.push(layer.appendChild(el('i'))); }
+			var w = 0, h = 0, cols = 0, rows = 0, total = 0, done = 0, unsure = 0, cells = [], last = {}, timer = 0, restarted = false;
+
+			function build(nw, nh) {
+				w = nw;
+				h = nh;
+				var size = Math.min(w, h) > 600 ? 64 : 48;
+				cols = Math.max(5, Math.round(w / size));
+				rows = Math.max(5, Math.round(h / size));
+				total = cols * rows;
+				done = unsure = 0;
+				last = {};
+				clearTimeout(timer);
+				cells.forEach(function (c) { c.remove(); });
+				cells = [];
+				layer.style.gridTemplate = 'repeat(' + rows + ', 1fr) / repeat(' + cols + ', 1fr)';
+				for (var i = 0; i < total; i++) { cells.push(layer.insertBefore(el('i'), pill)); }
+			}
 			pill.appendChild(left);
 			pill.appendChild(T.btn('Stop', 'btn-sm', function () { close(); }));
 			layer.appendChild(pill);
+			build(window.innerWidth, window.innerHeight);
 
-			function mark(x, y) {
+			function report() {
+				return done + ' of ' + total + ' squares responded.' + (unsure ? ' ' + unsure + (unsure === 1 ? ' was' : ' were') + ' crossed too fast to be sure.' : '');
+			}
+			/* Turned or resized: the squares now lie over other parts of the glass, so earlier marks mean nothing. */
+			function resized() {
 				var r = layer.getBoundingClientRect();
-				var cx = Math.floor((x - r.left) / r.width * cols), cy = Math.floor((y - r.top) / r.height * rows);
+				if (!r.width || (Math.abs(r.width - w) < 24 && Math.abs(r.height - h) < 24)) { return; }
+				var had = done + unsure > 0;
+				build(r.width, r.height);
+				pill.classList.remove('is-faded');
+				if (had) {
+					restarted = true;
+					left.textContent = 'The screen turned or changed size. Start again.';
+					api.info('Not run.');
+				}
+			}
+			/* Position in squares; the grid lines are at whole numbers. */
+			function at(x, y) {
+				var r = layer.getBoundingClientRect();
+				return { x: (x - r.left) / r.width * cols, y: (y - r.top) / r.height * rows };
+			}
+			/* sure: the screen reported a touch in this square. Otherwise the finger only jumped over it. */
+			function mark(p, sure) {
+				var cx = Math.floor(p.x), cy = Math.floor(p.y);
 				if (cx < 0 || cy < 0 || cx >= cols || cy >= rows) { return; }
 				var c = cells[cy * cols + cx];
-				if (c.className) { return; }
-				c.className = 'is-done';
-				done++;
-				left.textContent = total - done + ' left';
-				if (done === total) { setTimeout(function () { close(); }, 400); }
+				if (c.className === 'is-done' || (!sure && c.className)) { return; }
+				if (c.className) { unsure--; }
+				c.className = sure ? 'is-done' : 'is-unsure';
+				if (sure) { done++; } else { unsure++; }
+				left.textContent = total - done + ' left' + (unsure ? '. Go over striped squares again slowly.' : '');
+				api.info(report(), done < total);
+				if (done === total) { timer = setTimeout(function () { close(); }, 400); }
 			}
-			function trace(e) {
-				var p = last[e.pointerId];
-				if (!p) { return; }
-				var n = Math.max(1, Math.ceil(Math.hypot(e.clientX - p.x, e.clientY - p.y) / (size / 3)));
-				for (var s = 1; s <= n; s++) { mark(p.x + (e.clientX - p.x) * s / n, p.y + (e.clientY - p.y) * s / n); }
-				p.x = e.clientX;
-				p.y = e.clientY;
+			/* A jump of more than one square may have crossed a dead spot, so the squares under it have to be touched again. */
+			function trace(id, x, y) {
+				var a = last[id], b = at(x, y);
+				if (!a) { return; }
+				var far = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+				mark(b, true);
+				if (far > 1) {
+					for (var n = Math.ceil(far * 4), s = 1; s < n; s++) { mark({ x: a.x + (b.x - a.x) * s / n, y: a.y + (b.y - a.y) * s / n }, false); }
+				}
+				last[id] = b;
 			}
 			layer.addEventListener('pointerdown', function (e) {
 				if (e.pointerType === 'mouse' || pill.contains(e.target)) { return; }
 				e.preventDefault();
 				try { layer.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
-				last[e.pointerId] = { x: e.clientX, y: e.clientY };
+				last[e.pointerId] = at(e.clientX, e.clientY);
 				pill.classList.add('is-faded'); // the squares under it can be reached by dragging through
-				mark(e.clientX, e.clientY);
+				mark(last[e.pointerId], true);
 			});
 			layer.addEventListener('pointermove', function (e) {
 				var l = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-				(l.length ? l : [e]).forEach(trace);
+				// The finger's number comes from the main event: Safari on iOS 18.2 gives the coalesced ones a wrong pointerId.
+				(l.length ? l : [e]).forEach(function (c) { trace(e.pointerId, c.clientX, c.clientY); });
 			});
 			['pointerup', 'pointercancel'].forEach(function (ev) {
 				layer.addEventListener(ev, function (e) { delete last[e.pointerId]; if (!Object.keys(last).length) { pill.classList.remove('is-faded'); } });
@@ -62,17 +103,23 @@
 			layer.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 			layer.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
 
+			var watcher = window.ResizeObserver ? new ResizeObserver(resized) : null;
+			if (!watcher) { window.addEventListener('resize', resized); }
+
 			var close = api.overlay(layer, function () {
-				var text = done + ' of ' + total + ' squares responded.';
+				if (watcher) { watcher.disconnect(); } else { window.removeEventListener('resize', resized); }
+				clearTimeout(timer);
+				var text = report();
 				if (done === total) {
 					api.auto('passed', 'All ' + total + ' squares responded.');
 					api.status('All ' + total + ' squares responded.', 'ok');
 				} else {
-					api.status(text + ' If the empty ones did not react to your finger, choose Problem.', '');
+					api.status(text + ' If the empty ones did not react to your finger, choose Problem.' + (restarted ? ' The grid started again when the screen turned or changed size.' : ''), '');
 				}
-				api.info(done === total ? 'All ' + total + ' squares responded.' : text);
+				if (done < total) { api.info(text, done > 0); }
 				api.canPass(done > 0);
 			});
+			if (watcher) { watcher.observe(layer); }
 		}
 	});
 

@@ -431,7 +431,9 @@ function tn_rest_embed( WP_REST_Request $req ) {
 	if ( tn_rate_limited( 'embed', 30 ) ) {
 		return tn_rest_error( 'rate_limited', 429 );
 	}
-	$host = strtolower( (string) wp_parse_url( (string) $req['ref'], PHP_URL_HOST ) );
+	// site.js sends the host name only; copies cached before 0.8.2 send the full address, of which only the host is kept.
+	$ref  = (string) $req['ref'];
+	$host = strtolower( false === strpos( $ref, '/' ) ? $ref : (string) wp_parse_url( $ref, PHP_URL_HOST ) );
 	$host = preg_replace( '/^www\./', '', $host );
 	if ( ! $host || ! preg_match( '/^[a-z0-9.-]{1,100}$/', $host ) ) {
 		$host = 'unknown';

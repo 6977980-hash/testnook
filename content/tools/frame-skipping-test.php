@@ -24,10 +24,11 @@ return array(
 	'styles'       => array( 'frame-skipping-test' ),
 	'scripts'      => array( 'frame-skipping-test' ),
 	'embed_height' => 560,
-	'tool'         => '<div class="tool-bar fs-bar">
+	'tool'         => '<p class="notice notice--warn"><strong>Flicker warning.</strong> After Start, white cells light up and go dark several times a second. Do not use this test if you or anyone nearby has photosensitive epilepsy or is sensitive to flashing lights.</p>
+<div class="tool-bar fs-bar">
 	<div class="btn-row">
-		<button type="button" class="btn btn-sm" id="fs-pause" aria-pressed="false">Pause</button>
-		<button type="button" class="btn btn-sm" id="fs-again">Measure again</button>
+		<button type="button" class="btn btn-sm btn-primary" id="fs-pause">Start</button>
+		<button type="button" class="btn btn-sm" id="fs-again" disabled>Measure again</button>
 		<button type="button" class="btn btn-sm" data-tn-fullscreen="#fs-stage">Full screen</button>
 	</div>
 </div>
@@ -41,11 +42,11 @@ return array(
 	<div class="stat"><span class="stat-label">Frames drawn</span><span class="stat-value" id="fs-frames">0</span></div>
 	<div class="stat"><span class="stat-label">Browser missed</span><span class="stat-value" id="fs-missed">0</span></div>
 </div>
-<p class="tool-status" id="fs-status" aria-live="polite">Measuring your display. Keep this tab in front for a few seconds.</p>',
+<p class="tool-status" id="fs-status" aria-live="polite">Press Start to light the cells and measure your refresh rate.</p>',
 	'howto'        => array(
-		'Leave the page in front for three seconds so it can read your refresh rate. Check that the number matches the rate you set (for example 75 Hz on an overclocked 60 Hz panel). If it does not, fix the display setting first with the <a href="/refresh-rate-test/">refresh rate test</a>.',
+		'Read the flicker warning and press <strong>Start</strong>. Leave the page in front for three seconds so it can read your refresh rate. Check that the number matches the rate you set (for example 75 Hz on an overclocked 60 Hz panel). If it does not, fix the display setting first with the <a href="/refresh-rate-test/">refresh rate test</a>.',
 		'Use a camera with a manual or "pro" mode and set the shutter to about 1/10 s, or to a time longer than 4 frames (1/30 s at 144 Hz). A normal phone photo also works on most screens; it just catches fewer cells.',
-		'Hold the camera steady, fill the frame with the cell box and take several photos. <strong>Full screen</strong> makes the cells bigger.',
+		'Hold the camera steady, fill the frame with the cell box and take several photos. <strong>Full screen</strong> (after Start) makes the cells bigger.',
 		'Look at each photo. The lit cells should form one unbroken run, bright in the middle and dimmer at the two ends where the shutter opened and closed.',
 		'A dark cell between lit cells is a skipped frame. Take 5 to 10 photos: one gap can be bad timing, a gap in most photos is a monitor that drops frames at this refresh rate.',
 	),
@@ -89,5 +90,5 @@ return array(
 		array( 'Is this the same as the TestUFO frame skipping test?', 'It is the same method: light one block per refresh and photograph the screen. The physics on your screen is identical, so use whichever you like.' ),
 	),
 	'related'      => array( 'refresh-rate-test', 'ufo-test', 'fps-test', 'monitor-test', 'dead-pixel-test', 'burn-in-test' ),
-	'updated'      => '2026-11-27',
+	'updated'      => '2026-12-25',
 );

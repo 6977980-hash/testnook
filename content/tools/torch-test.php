@@ -5,19 +5,20 @@ return array(
 	'title'          => 'Torch Test',
 	'seo_title'      => 'Torch Test: Check Your Phone Flashlight Online (Free)',
 	'description'    => 'Free torch test for phones. Switch the flashlight LED on and off, run a strobe or SOS from the browser to check the flash works, with a screen light fallback.',
-	'intro'          => 'Check your phone\'s flashlight from the browser. The test opens the back camera, finds the LED and lets you switch it on and off, strobe it at 1 to 10 flashes a second, or flash SOS. If your browser cannot control the torch, a bright white screen light is one tap away.',
+	'intro'          => 'Check your phone\'s flashlight from the browser. The test opens the back camera, finds the LED and lets you switch it on and off, strobe it at 1 to 3 flashes a second, or flash SOS. If your browser cannot control the torch, a bright white screen light is one tap away.',
 	'device'         => 'touch',
 	'device_message' => 'Laptop and desktop webcams have no flash LED. Open this page on your phone, or use the <a href="/white-screen/">white screen</a> as a light.',
 	'ads'            => 'standard',
 	'styles'         => array( 'torch-test' ),
 	'scripts'        => array( 'torch-test' ),
 	'embed_height'   => 640,
-	'tool'           => '<div class="tool-stage tt-stage">
+	'tool'           => '<p class="notice notice--warn"><strong>Flashing light warning.</strong> Strobe and SOS flash the LED. Do not use them if you or anyone nearby has photosensitive epilepsy or is sensitive to flashing lights, and do not look straight into the LED.</p>
+<div class="tool-stage tt-stage">
 	<div class="tt-top"><div class="tt-bulb" id="tt-bulb" aria-hidden="true"></div><video class="tt-video" id="tt-video" autoplay muted playsinline hidden></video>
 		<div class="btn-row"><button type="button" class="btn btn-primary" id="tt-start">Start torch test</button><button type="button" class="btn" id="tt-screen">Screen light</button></div></div>
 	<div class="tt-controls" id="tt-controls" hidden>
 		<div class="btn-row"><button type="button" class="btn btn-primary" id="tt-on" aria-pressed="false">Turn torch on</button><button type="button" class="btn" id="tt-strobe" aria-pressed="false">Strobe</button><button type="button" class="btn" id="tt-sos" aria-pressed="false">SOS</button></div>
-		<label class="tt-rate">Strobe speed <input type="range" id="tt-hz" min="1" max="10" step="1" value="3"><output id="tt-hzout" for="tt-hz">3 Hz</output></label>
+		<label class="tt-rate">Strobe speed <input type="range" id="tt-hz" min="1" max="3" step="1" value="3"><output id="tt-hzout" for="tt-hz">3 Hz</output></label>
 	</div>
 	<div class="stats">
 		<div class="stat"><span class="stat-label">Torch control</span><span class="stat-value" id="tt-support">Not checked</span></div>
@@ -65,10 +66,11 @@ return array(
 		array( 'How do I test my phone flashlight online?', 'Open this page on the phone, tap Start torch test, allow the camera and tap Turn torch on. If the LED lights, the flashlight works.' ),
 		array( 'Why does a torch test need the camera?', 'The flash LED belongs to the camera, and browsers only let a page switch it while it has the camera open. The picture is shown only to you and nothing is recorded or uploaded.' ),
 		array( 'Does the torch test work on iPhone?', 'Often not, because Safari limits torch control. If it says Not available, use Control Center to check the LED, or the screen light for light.' ),
-		array( 'Can the strobe damage the LED?', 'No. A few seconds of strobe is far less than normal use. Phones also limit the LED automatically when it gets hot.' ),
-		array( 'How fast can the strobe go?', 'Up to 10 flashes per second. Each change has to go through the camera system, so some phones cannot keep up above 4 or 5.' ),
+		array( 'Can the strobe damage the LED?', 'It is very unlikely. A few seconds of strobe is less work for the LED than leaving the torch on, and phones limit the LED when it gets hot.' ),
+		array( 'How fast can the strobe go?', 'Up to 3 flashes per second. That is a safety limit: faster flashing can trigger seizures in people with photosensitive epilepsy. Each change also goes through the camera system, so some phones run a little slower than the number shown.' ),
 		array( 'Is the SOS pattern real Morse code?', 'Yes: three short flashes, three long, three short, then a pause, repeated until you stop it.' ),
 	),
+	'disclaimer'     => 'Flashing light warning: the strobe and SOS modes flash a bright light, which may trigger seizures in people with photosensitive epilepsy. Do not use them if you or anyone nearby may be affected, and stop at once if you feel unwell. See our <a href="/terms/">terms</a>.',
 	'related'        => array( 'camera-test', 'vibration-test', 'white-screen', 'webcam-test', 'what-phone-do-i-have', 'touch-screen-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

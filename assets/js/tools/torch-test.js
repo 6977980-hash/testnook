@@ -118,8 +118,10 @@
 
 	function strobe() {
 		if (mode !== 'strobe') { return; }
-		var half = 500 / Number(hz.value);
-		set(!on).then(function () { if (mode === 'strobe') { timer = setTimeout(strobe, Math.max(0, half - 20)); } });
+		// Wait half a period after the LED has switched, so the strobe can run slower than asked on a slow phone but never faster
+		// (the 3 ms covers timers that fire early).
+		// The slider stops at 3 Hz: more than three flashes a second can trigger seizures (WCAG 2.3.1).
+		set(!on).then(function () { if (mode === 'strobe') { timer = setTimeout(strobe, Math.ceil(500 / Number(hz.value)) + 3); } });
 	}
 
 	var D = 200, SOS = [D, D, D, D, D, D * 3, D * 3, D, D * 3, D, D * 3, D * 3, D, D, D, D, D, D * 7];
@@ -144,7 +146,7 @@
 		if (mode === 'strobe') { mode = ''; set(false); return; }
 		mode = 'strobe';
 		paint();
-		U.status(statusEl, 'Strobe at ' + hz.value + ' flashes per second. The phone may not keep up with high rates.', '');
+		U.status(statusEl, 'Strobe at up to ' + hz.value + ' flash' + (hz.value === '1' ? '' : 'es') + ' per second. Look at the wall it lights, not into the LED.', '');
 		strobe();
 	});
 	sosBtn.addEventListener('click', function () {

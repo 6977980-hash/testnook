@@ -12,7 +12,7 @@
 	var out = { res: $('#zt-res'), fps: $('#zt-fps'), light: $('#zt-light'), level: $('#zt-level') };
 	var checks = { cam: $('#zt-ck-cam'), mic: $('#zt-ck-mic'), spk: $('#zt-ck-spk'), light: $('#zt-ck-light') };
 
-	var stream = null, actx = null, analyser = null, buf = null, raf = 0, peakSince = 0, lastLoop = 0, heard = false;
+	var stream = null, asked = 0, pending = false, actx = null, analyser = null, buf = null, raf = 0, peakSince = 0, lastLoop = 0, heard = false;
 	var probe = document.createElement('canvas'), pg = probe.getContext('2d', { willReadFrequently: true });
 	probe.width = 64; probe.height = 36;
 	var frames = 0, lastFps = performance.now(), lightAt = 0, chimeUrl = '', recUrl = '';
@@ -51,9 +51,14 @@
 		cancelAnimationFrame(raf);
 	}
 
+	/* Only the newest request may keep its stream: a second click, a device change or leaving the page makes older ones late. */
+	function setPending(on) { pending = on; startBtn.disabled = on; }
+
 	function start() {
 		if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { U.status(statusEl, U.mediaError({ name: '' }, 'camera and microphone'), 'bad'); return; }
 		stop();
+		var id = ++asked;
+		setPending(true);
 		var c = {
 			video: camSel.value ? { deviceId: { exact: camSel.value }, width: { ideal: 1280 }, height: { ideal: 720 } } : { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
 			audio: micSel.value ? { deviceId: { exact: micSel.value } } : true
@@ -61,12 +66,14 @@
 		U.status(statusEl, 'Allow the camera and microphone when the browser asks...', '');
 		navigator.mediaDevices.getUserMedia(c).catch(function (err) {
 			// No camera (or it is busy): carry on with the microphone only.
-			if (err && (err.name === 'NotFoundError' || err.name === 'NotReadableError' || err.name === 'OverconstrainedError')) {
+			if (id === asked && err && (err.name === 'NotFoundError' || err.name === 'NotReadableError' || err.name === 'OverconstrainedError')) {
 				mark(checks.cam, false, U.mediaError(err, 'camera'));
 				return navigator.mediaDevices.getUserMedia({ audio: c.audio });
 			}
 			throw err;
 		}).then(function (s) {
+			if (id !== asked) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+			setPending(false);
 			stream = s;
 			var vt = s.getVideoTracks()[0], at = s.getAudioTracks()[0];
 			if (vt) {
@@ -97,6 +104,8 @@
 			fillDevices();
 			raf = requestAnimationFrame(loop);
 		}).catch(function (err) {
+			if (id !== asked) { return; }
+			setPending(false);
 			U.status(statusEl, U.mediaError(err, 'camera and microphone'), 'bad');
 		});
 	}
@@ -217,7 +226,7 @@
 	});
 
 	startBtn.addEventListener('click', start);
-	[camSel, micSel].forEach(function (s) { s.addEventListener('change', function () { if (stream) { heard = false; peakSince = 0; start(); } }); });
-	window.addEventListener('pagehide', stop);
+	[camSel, micSel].forEach(function (s) { s.addEventListener('change', function () { if (stream || pending) { heard = false; peakSince = 0; start(); } }); });
+	window.addEventListener('pagehide', function () { asked++; setPending(false); stop(); });
 	fillDevices();
 }());

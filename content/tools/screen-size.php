@@ -58,7 +58,7 @@ return array(
 	'fixes'          => array(
 		array( 'The size is clearly wrong', 'Reset the browser zoom to 100% and calibrate again, pressing the card flat against the glass. Make sure you used "Use this size" after moving the slider.' ),
 		array( 'I have no card', 'Any card of standard size works: bank, ID, driving licence, library or loyalty card (85.60 x 53.98 mm). Or use a ruler and the fine tune buttons in the <a href="/online-ruler/">online ruler</a>, which shares the same calibration.' ),
-		array( 'I have two monitors', 'The page measures the screen its window is on. Drag the window to the other monitor, then calibrate on that screen.' ),
+		array( 'I have two monitors', 'The page measures the screen its window is on. Drag the window to the other monitor, then calibrate on that screen. The page asks for this when the resolution or scaling differs, but it cannot tell two identical monitors apart.' ),
 	),
 	'faq'            => array(
 		array( 'How do I find out my screen size?', 'Calibrate this page with a bank card and it shows the diagonal in inches. You can also measure the picture diagonally with a tape or look up your model number.' ),
@@ -69,5 +69,5 @@ return array(
 		array( 'Is my calibration saved?', 'Yes, in this browser on this device only, and it is shared with the online ruler and the eye tests on this site.' ),
 	),
 	'related'        => array( 'screen-resolution', 'ppi-calculator', 'screen-ratio', 'online-ruler', 'aspect-ratio-calculator', 'device-info' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

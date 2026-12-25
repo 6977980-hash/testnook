@@ -46,7 +46,7 @@ return array(
 <thead><tr><th>What you see</th><th>Type</th><th>Can it be fixed?</th></tr></thead>
 <tbody>
 <tr><td>Black dot on white and on every color</td><td>Dead pixel</td><td>Rarely. The transistor gets no power.</td></tr>
-<tr><td>Bright red, green or blue dot on black</td><td>Stuck pixel (one sub-pixel always on)</td><td>Often. Try the <a href="/stuck-pixel-fixer/">stuck pixel fixer</a>.</td></tr>
+<tr><td>Bright red, green or blue dot on black</td><td>Stuck pixel (one sub-pixel always on)</td><td>Sometimes. Try the <a href="/stuck-pixel-fixer/">stuck pixel fixer</a>.</td></tr>
 <tr><td>White dot on black</td><td>Hot pixel (all sub-pixels on)</td><td>Sometimes, with the stuck pixel fixer.</td></tr>
 <tr><td>Dot missing only on red, green or blue</td><td>Dead sub-pixel</td><td>Rarely.</td></tr>
 </tbody></table></div>
@@ -60,18 +60,18 @@ return array(
 		),
 	),
 	'fixes'        => array(
-		array( 'I found a colored dot that is always on', 'That is a stuck pixel, and it can often be revived. Run our stuck pixel fixer over the spot for 10-20 minutes. Gently massaging the spot through a soft cloth while the screen is on can also help, but never press hard.' ),
+		array( 'I found a colored dot that is always on', 'That is a stuck pixel, and it can sometimes be revived. Run our stuck pixel fixer over the spot for 10-20 minutes. Gently massaging the spot through a soft cloth while the screen is on can also help, but never press hard.' ),
 		array( 'I found a black dot on every color', 'A truly dead pixel usually cannot be repaired at home. If the device is new, contact the seller or manufacturer and quote their dead pixel policy. Include a photo of the dot on the white screen.' ),
 		array( 'Full screen does not work on my iPhone', 'iPhone Safari does not allow web pages to go fully full screen, so the test fills the browser window instead. Rotate to landscape and scroll so the address bar shrinks, or add the page to your home screen for a cleaner view.' ),
 	),
 	'faq'          => array(
 		array( 'How do I check my screen for dead pixels?', 'Start the full-screen test and look carefully at each solid color. Any dot that does not match the background is a dead, stuck or hot pixel.' ),
-		array( 'What is the difference between a dead pixel and a stuck pixel?', 'A dead pixel stays black because it gets no power. A stuck pixel is stuck on one color, usually red, green or blue. Stuck pixels can often be fixed; dead pixels usually cannot.' ),
+		array( 'What is the difference between a dead pixel and a stuck pixel?', 'A dead pixel stays black because it gets no power. A stuck pixel is stuck on one color, usually red, green or blue. Stuck pixels can sometimes be fixed; dead pixels usually cannot.' ),
 		array( 'Can dead pixels spread?', 'A single dead pixel normally does not spread. If you see more appearing over time, the panel may be failing or damaged by pressure, and you should contact the manufacturer.' ),
 		array( 'Is one dead pixel acceptable?', 'It depends on the manufacturer. Many follow the ISO 9241-307 class system, which allows a small number of faulty pixels. Some brands offer a zero dead pixel guarantee. Check the policy and your return window.' ),
 		array( 'Does this dead pixel test work on phones?', 'Yes. It works on Android and iPhone. Tap to change color. On iPhone the test fills the browser window, as Safari does not allow full screen for web pages.' ),
 		array( 'Can a dead pixel test damage my screen?', 'No. It only shows still, solid colors, the same as any image. It does not flash, so it is safe to use for as long as you like.' ),
 	),
 	'related'      => array( 'stuck-pixel-fixer', 'monitor-test', 'refresh-rate-test', 'white-screen', 'black-screen', 'burn-in-test', 'touch-screen-test', 'fps-test' ),
-	'updated'      => '2026-10-28',
+	'updated'      => '2026-12-25',
 );

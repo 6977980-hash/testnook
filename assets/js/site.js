@@ -296,8 +296,10 @@
 
 	/* ---------- Embed mode: count the load per embedding site (domain only, no visitor data) ---------- */
 	if (cfg.embed && cfg.rest && cfg.slug) {
+		var host = '';
+		try { host = new URL(doc.referrer).hostname; } catch (e) { /* no referrer */ }
 		try {
-			fetch(cfg.rest + 'embed', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: cfg.slug, ref: doc.referrer || '' }), keepalive: true }).catch(function () { /* ignore */ });
+			fetch(cfg.rest + 'embed', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: cfg.slug, ref: host }), keepalive: true }).catch(function () { /* ignore */ });
 		} catch (e) { /* ignore */ }
 	}
 

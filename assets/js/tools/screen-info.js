@@ -114,16 +114,17 @@
 	/* ---------- Screen size from the calibration ---------- */
 	function sizeFill() {
 		if (!$('#sz-diag-out') || !CAL) { return; }
-		var s = read(), ppi = CAL.ppi(), wIn = s.sw / ppi, hIn = s.sh / ppi, dIn = Math.hypot(wIn, hIn);
+		var s = read(), ppi = CAL.ppi(), wIn = s.sw / CAL.screenPpi(), hIn = s.sh / CAL.screenPpi(), dIn = Math.hypot(wIn, hIn);
 		$('#sz-diag-out').textContent = fmt(dIn, 1) + '"';
 		set('size-cm', fmt(dIn * 2.54, 1) + ' cm');
 		set('size-w', fmt(wIn, 1) + '" (' + fmt(wIn * 2.54, 1) + ' cm)');
 		set('size-h', fmt(hIn, 1) + '" (' + fmt(hIn * 2.54, 1) + ' cm)');
 		set('size-ppi', fmt(ppi * s.dpr, 0) + ' px per inch');
 		$('#sz-note').textContent = !CAL.calibrated() ? 'Rough guess: the screen is not calibrated, so this assumes 96 CSS px per inch. Calibrate below for a real measurement.'
+			: CAL.checkText() ? CAL.checkText() + ' The size above uses the old calibration: match a bank card below to check it.'
 			: CAL.source() === 'diag' ? 'Worked out from the diagonal you typed in, so it repeats that size back: width, height and pixel density follow from it. Use the bank card calibration below to measure the screen instead.'
 			: 'Measured from your bank card calibration. Accurate to about 2-3% if the card matched closely.';
-		$('#sz-note').classList.toggle('is-bad', !CAL.calibrated());
+		$('#sz-note').classList.toggle('is-bad', !CAL.valid());
 	}
 
 	/* ---------- Diagonal + ratio calculator (screen size page) ---------- */

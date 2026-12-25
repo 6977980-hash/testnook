@@ -9,7 +9,7 @@ return array(
 	'tool'        => 'dead-pixel-test',
 	'tools'       => array( 'stuck-pixel-fixer', 'white-screen', 'black-screen', 'monitor-test' ),
 	'published'   => '2026-10-29',
-	'updated'     => '2026-10-29',
+	'updated'     => '2026-12-25',
 	'intro'       => 'One wrong dot on a new screen is maddening. Whether you can fix it, and whether the shop has to replace the screen, depends on which kind of dot it is.',
 	'summary'     => array(
 		'A <strong>dead pixel</strong> is black on every color: its transistor gets no power. It cannot be fixed by software.',
@@ -41,10 +41,10 @@ return array(
 		),
 		array(
 			'How to fix a stuck pixel',
-			'<p>A stuck sub-pixel has a transistor that is passing charge when it should not, often because the liquid crystal in that cell has settled. Rapidly cycling the cell sometimes frees it. Success rates reported by users are around 30 to 50% for recently appeared stuck pixels and lower for old ones.</p>
+			'<p>A stuck sub-pixel has a transistor that is passing charge when it should not, often because the liquid crystal in that cell has settled. Rapidly cycling the cell may free it. The evidence is users\' own reports, not controlled studies, so nobody can give an honest success rate. It costs nothing to try.</p>
 <ol>
-<li><strong>Run the <a href="/stuck-pixel-fixer/">stuck pixel fixer</a></strong> over the dot for 10 to 20 minutes. It flashes the colors at high speed in a small window you drag over the pixel. Repeat two or three times; some pixels free up after an hour.</li>
-<li><strong>Leave it running longer.</strong> A few hours of flashing colors or a full-screen color cycle overnight is the next step. OLED owners should limit this to under an hour at a time.</li>
+<li><strong>Run the <a href="/stuck-pixel-fixer/">stuck pixel fixer</a></strong> over the dot for 10 to 20 minutes. It flashes the colors at high speed in a small window you drag over the pixel. Repeat two or three times. Do not use it if you or anyone nearby is sensitive to flashing lights.</li>
+<li><strong>Leave it running longer.</strong> A few hours with the box, or the fixer\'s slow whole-screen color cycle, is the next step. OLED owners should limit this to under an hour at a time.</li>
 <li><strong>Gentle pressure (LCD only, at your own risk).</strong> Turn the screen off, wrap a fingertip or a stylus tip in a microfiber cloth, press lightly exactly on the pixel for a few seconds, and turn the screen on while pressing. The idea is to redistribute the liquid crystal. Press too hard and you create more defects, so this is a last resort, and never on an OLED, which has no liquid crystal.</li>
 <li><strong>Warmth.</strong> A warm (not hot) damp cloth in a sealed bag held on the spot for a minute, combined with the fixer, is a folk remedy with occasional success.</li>
 </ol>

@@ -9,7 +9,7 @@ return array(
 	'device'       => 'any',
 	'ads'          => 'standard',
 	'styles'       => array( 'online-ruler' ),
-	'scripts'      => array( 'online-ruler' ),
+	'scripts'      => array( 'screen-cal', 'online-ruler' ),
 	'embed_height' => 640,
 	'tool'         => '<div class="tool-bar">
 	<div class="seg" role="group" aria-label="Units">
@@ -87,7 +87,7 @@ return array(
 		array(
 			'Why screen rulers need calibration',
 			'<p>A web page measures everything in CSS pixels, and the browser assumes 96 of them make an inch. Real screens have anywhere from 90 to 500 physical pixels per inch, and operating systems scale pages by 125%, 150%, 200% or odd amounts, so "1 inch" on a page is rarely 1 inch of glass. The browser does not know the physical size of your screen, which is why every online ruler needs a reference object or your screen size to be exact.</p>
-<p>The screen size method uses your diagonal and the screen resolution reported by the browser to calculate pixels per inch. It is accurate when the browser is at 100% zoom and the display scaling is a standard value. The bank card method works everywhere, because you match the real object directly. Keep browser zoom at 100% (Ctrl+0) after calibrating, or the ruler will be off by the zoom factor.</p>',
+<p>The screen size method uses your diagonal and the screen resolution reported by the browser to calculate pixels per inch. It is accurate when the browser is at 100% zoom and the display scaling is a standard value. The bank card method works everywhere, because you match the real object directly. If you zoom the page later, the ruler adjusts itself in Chrome, Edge and Firefox. It asks you to check again when the screen looks different, but a browser cannot tell two monitors of the same resolution and scaling apart, so calibrate again after moving the window to one. In Safari keep zoom at 100%.</p>',
 			'calibration',
 		),
 		array(
@@ -98,7 +98,7 @@ return array(
 	),
 	'fixes'        => array(
 		array( 'The ruler is the wrong size', 'Calibrate it: open "Calibrate for exact size" and match a bank card, or enter your screen diagonal. Then check that browser zoom is at 100%.' ),
-		array( 'It was right yesterday and is wrong today', 'Browser zoom or display scaling changed, or you are on a different screen. Press Ctrl+0 to reset zoom, or calibrate again. Each browser stores its own calibration.' ),
+		array( 'It was right yesterday and is wrong today', 'The display scaling changed, or you are on a different screen. Calibrate again with a bank card. In Safari, also press Cmd+0 to reset zoom. Each browser stores its own calibration.' ),
 		array( 'The ruler is too short for my object', 'Use Full screen for the longest ruler, or switch to Vertical if your screen is taller than it is wide. Measure in sections by lining up the end of the first measurement with the zero mark.' ),
 		array( 'The ruler looks blurry', 'Set browser zoom to 100% and avoid fractional display scaling (such as 125%) if you can. The ruler is drawn at your screen\'s pixel density, so blur usually means the page is being scaled after drawing.' ),
 	),
@@ -112,5 +112,5 @@ return array(
 		array( 'Is my calibration saved?', 'It is stored in this browser on this device only. Nothing is sent to a server, and you can reset it any time.' ),
 	),
 	'related'      => array( 'dpi-analyzer', 'dead-pixel-test', 'white-screen', 'refresh-rate-test', 'touch-screen-test', 'online-mirror' ),
-	'updated'      => '2026-11-27',
+	'updated'      => '2026-12-25',
 );

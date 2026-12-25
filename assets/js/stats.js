@@ -88,7 +88,8 @@
 			share(function (S) { S.show(claim(board, value, extra), board); });
 			if (!enabled() || !t) { return Promise.resolve(null); }
 			return t.then(function (ticket) {
-				if (!ticket) { return null; }
+				// Sharing may have been turned off while the ticket was on its way.
+				if (!ticket || !enabled()) { return null; }
 				return post('result', { board: board, ticket: ticket, value: value, extra: extra || 0, cv: typeof cv === 'number' ? cv : -1 });
 			}).then(function (j) {
 				if (!j) { return null; }

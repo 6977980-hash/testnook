@@ -33,7 +33,7 @@ return array(
 	'title'       => 'Embed Testnook Tools on Your Site',
 	'seo_title'   => 'Embed Free Hardware Test Tools on Your Website | Testnook',
 	'description' => 'Add any Testnook tool to your site with one line of iframe code: CPS, reaction time, typing, dead pixel, webcam and mic tests. Free, no ads in the frame.',
-	'updated'     => '2026-10-29',
+	'updated'     => '2026-12-25',
 	'body'        => '<p>Every tool on Testnook can be embedded on your own website, blog, forum or school page for free. Paste the code for a tool where you want it to appear. The tool runs inside the frame on your visitor\'s device, exactly as it does here, with no ads inside the frame and no sign-up.</p>
 <h2 id="how">How it works</h2>
 <ol>
@@ -41,7 +41,7 @@ return array(
 <li>Paste the code into your page\'s HTML (in WordPress, use a Custom HTML block).</li>
 <li>Change the <code>width</code> and <code>height</code> values if you like. Each tool page also has an embed box with width, height, light or dark theme and a live preview.</li>
 </ol>
-<p>The code is two lines: the iframe, and a credit link under it. Please keep the credit link, as it is the only thing we ask for in return. Camera, microphone and controller tests need the <code>allow</code> attribute that is already in the code, and your page must be served over HTTPS for them to work.</p>
+<p>The code is two lines: the iframe, and a credit link under it. Please keep the credit link, as it is the only thing we ask for in return. The <code>allow</code> attribute in each code asks only for what that tool uses: full screen, plus the camera, microphone, controller, motion sensors, location or clipboard where the tool needs it. Please keep it as it is. Your page must be served over HTTPS for the camera, microphone, sensor and location tests to work.</p>
 <h2 id="terms">Embed terms</h2>
 <ul>
 <li>Free for personal, educational and commercial sites, including repair shops and computer stores.</li>

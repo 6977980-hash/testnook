@@ -77,7 +77,7 @@ return array(
 		),
 		array(
 			'What an online eye test cannot do',
-			'<p>A chart checks one thing: how sharp your vision is at one distance. A full eye examination also measures your exact prescription, checks eye pressure, looks at the retina and optic nerve, and tests eye movement, depth perception and the visual field. Many eye diseases, including glaucoma and early diabetic eye disease, cause no blur until late. Have a full eye examination every two years (every year for children, people over 60 and people with diabetes), even when an online test looks fine.</p>
+			'<p>A chart checks one thing: how sharp your vision is at one distance. A full eye examination also measures your exact prescription, checks eye pressure, looks at the retina and optic nerve, and tests eye movement, depth perception and the visual field. Many eye diseases, including glaucoma and early diabetic eye disease, cause no blur until late. The American Optometric Association advises a full eye examination at least every two years from age 18 to 64, and every year for school-age children and from age 65. Most people with diabetes need one at least once a year. Keep to that even when an online test looks fine.</p>
 <p>See a doctor straight away for sudden loss of vision, a curtain or shadow over your vision, new floaters with flashes of light, double vision, or a painful red eye.</p>',
 			'limits',
 		),
@@ -96,6 +96,11 @@ return array(
 		array( 'Should I wear my glasses for the test?', 'Test with the glasses or contacts you normally wear for distance to check whether they are still right. Test without them to see how your eyes do on their own.' ),
 		array( 'Why test each eye separately?', 'One weaker eye is easy to miss with both eyes open, because the good eye takes over. That is common in children (lazy eye) and in some eye diseases.' ),
 		array( 'What is the vision standard for driving?', 'In many countries you must read at about 20/40 (6/12) with both eyes, with glasses if needed. Check the rule where you live; only an official test counts.' ),
+	),
+	'sources'        => array(
+		array( 'American Academy of Ophthalmology, EyeWiki: Visual Acuity Testing in Adults (letter size, tumbling E)', 'https://eyewiki.aao.org/Visual_Acuity_Testing_in_Adults' ),
+		array( 'American Optometric Association: Comprehensive eye exams (how often)', 'https://www.aoa.org/healthy-eyes/caring-for-your-eyes/eye-exams' ),
+		array( 'National Eye Institute: Get a Dilated Eye Exam', 'https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam' ),
 	),
 	'disclaimer'     => 'Medical disclaimer: this online eye test is for information and screening only. It is not an eye examination, cannot detect eye disease and does not give a prescription. Its accuracy depends on your screen calibration, distance and lighting. If you notice blurred vision, any change in your sight, or eye pain, see an optometrist or eye doctor.',
 	'related'        => array( 'astigmatism-test', 'red-green-color-blind-test', 'color-vision-test', 'blind-spot-test', 'online-ruler', 'screen-size' ),

@@ -122,6 +122,31 @@ add_filter(
 		return $taxonomies;
 	}
 );
+/*
+ * Sitemap lastmod = the 'updated' date in the content file, the same date the
+ * page shows. WordPress's own date only moves when the sync changes the title,
+ * description or intro, so edits further down the page never reached it.
+ */
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	function ( $args ) {
+		$args['update_post_meta_cache'] = true; // one query for every _tn_key below
+		return $args;
+	}
+);
+add_filter(
+	'wp_sitemaps_posts_entry',
+	function ( $entry, $post ) {
+		$key = (string) get_post_meta( $post->ID, TN_META_KEY, true );
+		$def = $key ? tn_get_def( $key ) : null;
+		if ( $def && ! empty( $def['updated'] ) ) {
+			$entry['lastmod'] = $def['updated'];
+		}
+		return $entry;
+	},
+	10,
+	2
+);
 // Embed-mode URLs and drafts never belong in the sitemap; theme pages are all published pages already.
 
 /*

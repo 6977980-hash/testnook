@@ -9,6 +9,50 @@ function tn_tool_url( $slug ) {
 	return home_url( '/' . $slug . '/' );
 }
 
+/**
+ * Browser permissions a tool's embed code asks for (the iframe allow attribute).
+ * Full screen is always there; the rest depends on what the tool's scripts call.
+ * A new script that uses a camera, microphone, sensor, controller, location,
+ * clipboard or wake lock needs an entry here, or it is blocked inside an embed.
+ */
+function tn_embed_allow( $def ) {
+	$motion = array( 'accelerometer', 'gyroscope' );
+	$needs  = array(
+		'webcam-test'               => array( 'camera' ),
+		'camera-test'               => array( 'camera' ),
+		'online-mirror'             => array( 'camera' ),
+		'torch-test'                => array( 'camera' ),
+		'light-sensor-test'         => array( 'camera' ),
+		'zoom-test'                 => array( 'camera', 'microphone' ),
+		'mic-test'                  => array( 'microphone' ),
+		'voice-recorder'            => array( 'microphone' ),
+		'guitar-tuner'              => array( 'microphone' ),
+		'gamepad-tester'            => array( 'gamepad' ),
+		'stick-drift-test'          => array( 'gamepad' ),
+		'controller-vibration-test' => array( 'gamepad' ),
+		'accelerometer-test'        => $motion,
+		'gyroscope-test'            => $motion,
+		'bubble-level'              => $motion,
+		'compass-test'              => array( 'accelerometer', 'gyroscope', 'magnetometer' ),
+		'phone-sensor-test'         => array( 'accelerometer', 'gyroscope', 'magnetometer', 'geolocation' ),
+		'gps-test'                  => array( 'geolocation', 'clipboard-write' ),
+		'battery-health-test'       => array( 'screen-wake-lock' ),
+		'device-info'               => array( 'clipboard-write' ),
+		'screen-info'               => array( 'clipboard-write' ),
+		'webgl-test'                => array( 'clipboard-write' ),
+		'what-is-my-ip'             => array( 'clipboard-write' ),
+		'keyboard-tester'           => array( 'clipboard-write' ),
+		'monitor-check'             => array( 'clipboard-write' ),
+	);
+	$allow  = array( 'fullscreen' );
+	foreach ( isset( $def['scripts'] ) ? (array) $def['scripts'] : array() as $script ) {
+		if ( isset( $needs[ $script ] ) ) {
+			$allow = array_merge( $allow, $needs[ $script ] );
+		}
+	}
+	return implode( '; ', array_unique( $allow ) );
+}
+
 /** The iframe + credit link for a tool. $theme is '', 'light' or 'dark'. */
 function tn_embed_code( $def, $width = '100%', $height = 620, $theme = '' ) {
 	$src = add_query_arg( 'embed', '1', tn_tool_url( $def['slug'] ) );
@@ -16,13 +60,14 @@ function tn_embed_code( $def, $width = '100%', $height = 620, $theme = '' ) {
 		$src = add_query_arg( 'theme', $theme, $src );
 	}
 	return sprintf(
-		'<iframe src="%1$s" width="%2$s" height="%3$d" style="border:0;max-width:100%%" title="%4$s" allow="camera; microphone; gamepad; fullscreen; autoplay; accelerometer; gyroscope; magnetometer; geolocation" loading="lazy"></iframe>' . "\n" . '<p><a href="%5$s">%4$s</a> by %6$s</p>',
+		'<iframe src="%1$s" width="%2$s" height="%3$d" style="border:0;max-width:100%%" title="%4$s" allow="%7$s" loading="lazy"></iframe>' . "\n" . '<p><a href="%5$s">%4$s</a> by %6$s</p>',
 		esc_url( $src ),
 		esc_attr( $width ),
 		(int) $height,
 		esc_html( $def['name'] ),
 		esc_url( tn_tool_url( $def['slug'] ) ),
-		esc_html( TN_SITE_NAME )
+		esc_html( TN_SITE_NAME ),
+		esc_attr( tn_embed_allow( $def ) )
 	);
 }
 

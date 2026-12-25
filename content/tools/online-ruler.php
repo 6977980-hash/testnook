@@ -46,7 +46,7 @@ return array(
 		</div>
 		<div class="rl-cal-opt">
 			<h2>2. Screen size</h2>
-			<p>Enter your screen\'s diagonal in inches (from the box or spec sheet). The resolution is read from the browser.</p>
+			<p>Enter your screen\'s diagonal in inches (from the box or spec sheet). The resolution is the one your browser reports.</p>
 			<label for="rl-diag">Screen diagonal (inches)</label>
 			<div class="rl-diag-row"><input type="number" id="rl-diag" min="3" max="100" step="0.1" placeholder="e.g. 15.6" inputmode="decimal"><span>inch</span><button type="button" class="btn btn-sm btn-primary" id="rl-diag-apply">Use screen size</button></div>
 			<p class="rl-res" id="rl-res"></p>

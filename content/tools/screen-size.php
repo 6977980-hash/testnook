@@ -7,14 +7,14 @@ return array(
 	'title'          => 'What Is My Screen Size',
 	'seo_title'      => 'What Is My Screen Size? Measure It in Inches Online',
 	'description'    => 'Find your screen size in inches. Match a bank card to measure the diagonal, width and height of a laptop, monitor or phone, or calculate it from the diagonal.',
-	'intro'          => 'A browser knows how many pixels your screen has, but not how big it is. Hold a bank card against the screen and match it once, and the page measures your screen\'s diagonal, width and height in inches and centimeters. There is also a calculator for width and height from any diagonal and ratio.',
+	'intro'          => 'A browser reports your screen\'s resolution in pixels, but not how big it is. Hold a bank card against the screen and match it once, and the page measures your screen\'s diagonal, width and height in inches and centimeters. There is also a calculator for width and height from any diagonal and ratio.',
 	'device'         => 'any',
 	'ads'            => 'standard',
 	'styles'         => array( 'screen-cal', 'screen-info' ),
 	'scripts'        => array( 'screen-cal', 'screen-info' ),
 	'embed_height'   => 900,
 	'tool'           => '<div class="tool-stage si-stage">
-	<div class="si-hero"><small>Your screen size (diagonal)</small><strong id="sz-diag-out">-</strong><span><span data-si="size-cm">-</span> &middot; <span data-si="physical">-</span> pixels</span></div>
+	<div class="si-hero"><small>Your screen size (diagonal)</small><strong id="sz-diag-out">-</strong><span><span data-si="size-cm">-</span> &middot; <span data-si="physical">-</span> pixels reported</span></div>
 	<div class="stats">
 		<div class="stat"><span class="stat-label">Width</span><span class="stat-value" data-si="size-w">-</span></div>
 		<div class="stat"><span class="stat-label">Height</span><span class="stat-value" data-si="size-h">-</span></div>

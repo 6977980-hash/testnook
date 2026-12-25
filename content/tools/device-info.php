@@ -20,13 +20,13 @@ return array(
 	'howto'          => array(
 		'Open the page on the device you want to check. The details fill in automatically; there is nothing to install or allow.',
 		'Read the <strong>Device and system</strong> group for the operating system, model, CPU threads, memory and battery.',
-		'Check <strong>Screen</strong> for the resolution in CSS pixels and in real device pixels, the pixel ratio and an estimated refresh rate.',
+		'Check <strong>Screen</strong> for the size in CSS pixels, the screen resolution your browser reports, the pixel ratio and an estimated refresh rate.',
 		'Press <strong>Copy all device info</strong> to paste the full list into a support ticket, forum post or message.',
 	),
 	'howto_title'    => 'How to use the device info page',
 	'results'        => '<p>Each value comes straight from a browser API, so it is what websites and web apps see, which is not always the full truth about the hardware.</p>
 <ul>
-<li><strong>Screen size (CSS pixels)</strong> is the size websites lay out for. Multiply it by the <strong>pixel ratio</strong> to get the real panel resolution: a phone with 393 x 852 at 3x has a 1179 x 2556 screen.</li>
+<li><strong>Screen size (CSS pixels)</strong> is the size websites lay out for. Multiply it by the <strong>pixel ratio</strong> to get the screen resolution your browser reports: 393 x 852 at 3x is 1179 x 2556. It matches the panel when the system runs at its native resolution and the page zoom is 100%.</li>
 <li><strong>CPU threads</strong> is the number of logical processors. A 6 core CPU with hyper-threading shows 12. Some browsers cap or round it for privacy.</li>
 <li><strong>Memory</strong> is deliberately rough. Chrome reports 0.25 to 8 GB in steps and stops at 8, so a 32 GB PC shows "8 GB or more". Safari and Firefox do not report it at all.</li>
 <li><strong>Graphics</strong> names the GPU the browser renders with. On a laptop with two GPUs it may name the integrated one; on Safari it may only say "Apple GPU".</li>
@@ -49,16 +49,16 @@ return array(
 		array( 'Windows 11 shows as "Windows 10 or 11"', 'Every browser reports Windows 10 and 11 with the same user agent. Chrome and Edge also send a client hint that tells them apart; Firefox does not, so it can only say "10 or 11". Check Settings > System > About.' ),
 		array( 'Memory shows 8 GB but I have more', 'Browsers cap the value at 8 GB on purpose so that it cannot be used to identify you. Check the real amount in Task Manager on Windows, About This Mac on a Mac, or Settings > About phone.' ),
 		array( 'The GPU shows the wrong graphics card', 'Laptops often run the browser on the integrated GPU to save power. In Windows Settings > System > Display > Graphics, set the browser to "High performance", restart it and reload the page.' ),
-		array( 'The screen size is smaller than my monitor', 'Windows display scaling and browser zoom change the CSS size. At 150% scaling a 2560 x 1440 monitor shows as 1707 x 960 with a pixel ratio of 1.5. The device pixel line undoes the scaling.' ),
+		array( 'The screen size is smaller than my monitor', 'Windows display scaling and browser zoom change the CSS size. At 150% scaling a 2560 x 1440 monitor shows as 1707 x 960 with a pixel ratio of 1.5. The screen resolution line undoes the scaling.' ),
 	),
 	'faq'            => array(
 		array( 'How do I find my device info?', 'Open this page on the device. It reads the browser, operating system, screen, CPU threads, memory, GPU and network straight away. On a phone you can also check Settings > About phone, or Settings > General > About on an iPhone.' ),
 		array( 'Is any of my information sent or stored?', 'No. Everything is read and shown by your own browser. Nothing is uploaded, logged or saved by this page.' ),
-		array( 'How can I find my screen resolution?', 'Look at "Screen resolution (device pixels)" in the Screen group. "Screen size (CSS pixels)" is the scaled size websites use.' ),
+		array( 'How can I find my screen resolution?', 'Look at "Screen resolution (reported)" in the Screen group. "Screen size (CSS pixels)" is the scaled size websites use.' ),
 		array( 'Why does the page not show my phone model?', 'iPhones never share their model with websites, and on Android only Chrome-based browsers do. Use the <a href="/what-phone-do-i-have/">what phone do I have</a> page, or check the model in the phone\'s settings.' ),
 		array( 'What is a user agent?', 'A short text your browser sends with every request, naming the browser, its version and the operating system. See and copy yours on the <a href="/what-is-my-user-agent/">what is my user agent</a> page.' ),
 		array( 'Can device info tell my location or IP address?', 'This page does not look up your IP address or location. It only shows the time zone set on the device.' ),
 	),
 	'related'        => array( 'what-is-my-user-agent', 'what-phone-do-i-have', 'phone-sensor-test', 'battery-health-test', 'refresh-rate-test', 'touch-screen-test', 'dead-pixel-test', 'online-ruler' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

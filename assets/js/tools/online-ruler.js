@@ -213,7 +213,7 @@
 	// Calibration: screen diagonal
 	function showRes() {
 		var w = screen.width, h = screen.height, dpr = window.devicePixelRatio || 1;
-		resEl.textContent = 'Screen: ' + Math.round(w * dpr) + ' x ' + Math.round(h * dpr) + ' physical px (' + w + ' x ' + h + ' CSS px, scale ' + dpr + 'x).';
+		resEl.textContent = 'Resolution your browser reports: ' + Math.round(w * dpr) + ' x ' + Math.round(h * dpr) + ' px (' + w + ' x ' + h + ' CSS px, scale ' + dpr + 'x).';
 	}
 	showRes();
 	$('#rl-diag-apply').addEventListener('click', function () {

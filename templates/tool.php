@@ -145,7 +145,7 @@ get_header();
 			$embed_height = isset( $def['embed_height'] ) ? (int) $def['embed_height'] : 620;
 			$embed_code   = tn_embed_code( $def, '100%', $embed_height, '' );
 			?>
-			<details class="embed-box" data-embed-src="<?php echo esc_url( $embed_url ); ?>" data-embed-url="<?php echo esc_url( tn_tool_url( $def['slug'] ) ); ?>" data-embed-title="<?php echo esc_attr( $def['name'] ); ?>" data-embed-site="<?php echo esc_attr( TN_SITE_NAME ); ?>">
+			<details class="embed-box" data-embed-src="<?php echo esc_url( $embed_url ); ?>" data-embed-url="<?php echo esc_url( tn_tool_url( $def['slug'] ) ); ?>" data-embed-title="<?php echo esc_attr( $def['name'] ); ?>" data-embed-site="<?php echo esc_attr( TN_SITE_NAME ); ?>" data-embed-allow="<?php echo esc_attr( tn_embed_allow( $def ) ); ?>">
 				<summary><?php echo tn_icon( 'code', 18 ); // phpcs:ignore ?>Embed this <?php echo esc_html( strtolower( $def['name'] ) ); ?> on your site</summary>
 				<p>Free for any site. Copy the code into your page; the tool runs inside the frame without ads. Please keep the credit link under it. <a href="<?php echo esc_url( home_url( '/embed-tools/' ) ); ?>">All embeddable tools</a>.</p>
 				<div class="embed-opts">

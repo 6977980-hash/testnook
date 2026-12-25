@@ -5,7 +5,7 @@ return array(
 	'title'          => 'What Is My Screen Ratio',
 	'seo_title'      => 'What Is My Screen Ratio? Find Your Aspect Ratio Online',
 	'description'    => 'Find your screen aspect ratio in one second: 16:9, 16:10, 3:2, 21:9 or a phone ratio like 19.5:9, with the exact ratio, decimal value and browser window ratio.',
-	'intro'          => 'The shape of your screen, worked out from its real pixels: the common name such as 16:9 or 16:10, the exact reduced ratio, the decimal value, and the ratio of this browser window. Your screen is drawn next to the common ratios so you can see how it compares.',
+	'intro'          => 'The shape of your screen, worked out from the resolution your browser reports: the common name such as 16:9 or 16:10, the exact reduced ratio, the decimal value, and the ratio of this browser window. Your screen is drawn next to the common ratios so you can see how it compares.',
 	'device'         => 'any',
 	'ads'            => 'standard',
 	'styles'         => array( 'screen-info' ),
@@ -69,7 +69,7 @@ return array(
 		array( 'My phone shows a strange ratio', 'Phones report their full panel, including the area under a notch or camera cut-out, so the ratio is often an odd number such as 2.16:1. That is normal.' ),
 	),
 	'faq'            => array(
-		array( 'What is my screen aspect ratio?', 'This page shows it at the top as soon as it opens, worked out from your screen\'s real pixel count.' ),
+		array( 'What is my screen aspect ratio?', 'This page shows it at the top as soon as it opens, worked out from the resolution your browser reports.' ),
 		array( 'Is 1920 x 1080 16:9?', 'Yes. 1920 divided by 1080 is 1.78, which is exactly 16:9.' ),
 		array( 'Is 16:10 better than 16:9?', '16:10 is a little taller, so it shows more of documents and web pages. 16:9 fits films and games with no bars. For work, many people prefer 16:10.' ),
 		array( 'What aspect ratio is a phone screen?', 'Most modern phones are about 19.5:9 or 20:9, written long side first. In portrait that is 9:19.5.' ),
@@ -77,5 +77,5 @@ return array(
 		array( 'Does the browser window ratio matter?', 'For web pages and videos played in a window, yes: they fit the window, not the whole screen. Full screen mode uses the screen ratio.' ),
 	),
 	'related'        => array( 'aspect-ratio-calculator', 'screen-resolution', 'screen-size', 'ppi-calculator', 'device-info', 'white-screen' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

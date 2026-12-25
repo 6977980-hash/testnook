@@ -187,7 +187,7 @@
 			],
 			screen: [
 				['Screen size (CSS pixels)', s.width + ' x ' + s.height],
-				['Screen resolution (device pixels)', Math.round(s.width * dpr) + ' x ' + Math.round(s.height * dpr)],
+				['Screen resolution (reported)', Math.round(s.width * dpr) + ' x ' + Math.round(s.height * dpr)],
 				['Pixel ratio', String(Math.round(dpr * 100) / 100)],
 				['Browser window', window.innerWidth + ' x ' + window.innerHeight],
 				['Colour depth', s.colorDepth + '-bit'],

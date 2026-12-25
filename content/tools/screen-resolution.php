@@ -4,8 +4,8 @@ defined( 'ABSPATH' ) || exit;
 return array(
 	'title'          => 'What Is My Screen Resolution',
 	'seo_title'      => 'What Is My Screen Resolution? Check It Instantly (Free)',
-	'description'    => 'See your screen resolution instantly: real pixels, scaled size, browser window size, pixel ratio and display scaling, with names like Full HD, QHD and 4K.',
-	'intro'          => 'Your screen resolution, read straight from the browser: the real number of pixels on the panel, the scaled size that apps and websites use, your display scaling, and the size of this browser window. It updates live when you resize the window or rotate a phone.',
+	'description'    => 'See your screen resolution instantly: pixel count, scaled size, browser window size, pixel ratio and display scaling, with names like Full HD, QHD and 4K.',
+	'intro'          => 'The screen resolution your browser reports, in pixels, with the scaled size that apps and websites use, your display scaling, and the size of this browser window. It updates live when you resize the window or rotate a phone.',
 	'device'         => 'any',
 	'ads'            => 'standard',
 	'styles'         => array( 'screen-info' ),
@@ -28,14 +28,14 @@ return array(
 <p class="tool-status" id="si-status" aria-live="polite">Values update live as you resize the window.</p>',
 	'howto'          => array(
 		'Open this page on the screen you want to check. If you have two monitors, drag the browser window onto the one you want; the values follow the window.',
-		'Read the big number: that is the resolution of the panel in real pixels.',
+		'Read the big number: that is the resolution your browser reports for this screen. It matches the panel when the system runs at its native resolution and the page zoom is 100%.',
 		'Check <strong>Display scaling</strong>: at 150% scaling a 1920 x 1080 laptop screen gives apps a scaled size of 1280 x 720.',
 		'Resize the window to see the <strong>Browser window</strong> size change, which is what a web page has to fit in.',
 		'Press <strong>Copy resolution</strong> to paste the values into a support ticket or forum post.',
 	),
 	'howto_title'    => 'How to check your screen resolution',
 	'results'        => '<ul>
-<li><strong>Screen resolution</strong> (the big number) is the scaled size multiplied by the pixel ratio. On Windows, Android, ChromeOS and iPhone this is the native resolution of the panel. On a Mac it is the resolution macOS renders at, which can be higher than the panel when you choose "More space".</li>
+<li><strong>Screen resolution</strong> (the big number) is the resolution your browser reports: the scaled size multiplied by the pixel ratio. It is what the system draws at, which is usually the native resolution of the panel, but not always. Windows can be set below native, some phones have a lower resolution setting, and macOS can draw at more pixels than the panel has when you choose "More space". A browser cannot read the panel itself, so check the model\'s spec sheet for the native resolution.</li>
 <li><strong>Scaled (CSS) size</strong> is the size in the pixels that apps and websites lay out for. Windows calls it the result of "Scale", Macs call it "Looks like".</li>
 <li><strong>Display scaling</strong> and <strong>pixel ratio</strong> are the same thing written two ways: 1.25 is 125%, 2 is 200%. Browser zoom changes them too, so press Ctrl+0 (Cmd+0 on a Mac) for a clean reading.</li>
 <li><strong>Browser window</strong> is the space inside this tab. <strong>Available area</strong> is the screen minus the taskbar or dock.</li>
@@ -60,7 +60,7 @@ return array(
 	'extra'          => array(
 		array(
 			'Native resolution, scaling and why websites see less',
-			'<p>A modern screen packs so many pixels into a small area that text drawn at one pixel per point would be unreadably small. So the operating system scales everything up: a 14 inch laptop with a 2880 x 1800 panel at 200% shows things as big as a 1440 x 900 screen, just much sharper. Apps and websites lay out in those scaled "CSS pixels" and the system draws them with all the real pixels. That is why a website may say your screen is 1440 x 900 while the box says 2880 x 1800. This page multiplies the two to show both.</p>
+			'<p>A modern screen packs so many pixels into a small area that text drawn at one pixel per point would be unreadably small. So the operating system scales everything up: a 14 inch laptop with a 2880 x 1800 panel at 200% shows things as big as a 1440 x 900 screen, just much sharper. Apps and websites lay out in those scaled "CSS pixels" and the system draws them with more, smaller pixels. That is why a website may say your screen is 1440 x 900 while the box says 2880 x 1800. This page multiplies the two to show both.</p>
 <p>To change it: on <strong>Windows</strong>, Settings > System > Display > Display resolution (keep the one marked "Recommended") and Scale. On a <strong>Mac</strong>, System Settings > Displays, and pick a size from "Larger text" to "More space". On <strong>Android</strong>, Settings > Display > Screen resolution on phones that offer it. The native resolution gives the sharpest image on LCD and OLED panels.</p>',
 			'scaling',
 		),
@@ -79,11 +79,11 @@ return array(
 	'faq'            => array(
 		array( 'How do I find my screen resolution?', 'This page shows it the moment it opens. On Windows you can also go to Settings > System > Display; on a Mac, Apple menu > About This Mac > More Info > Displays.' ),
 		array( 'What does 1920 x 1080 mean?', 'The screen is 1920 pixels wide and 1080 pixels tall, about 2.07 million pixels. It is called Full HD or 1080p.' ),
-		array( 'Why does a website say my resolution is smaller?', 'Websites see the scaled size. With 150% display scaling, a 1920 x 1080 screen appears as 1280 x 720 to websites. This page shows both numbers.' ),
+		array( 'Why does a website say my resolution is smaller?', 'Websites see the scaled size. With 150% display scaling, a 1920 x 1080 screen appears as 1280 x 720 to websites. This page shows both the scaled size and the full resolution your browser reports.' ),
 		array( 'Is 1080p, 1440p or 4K better?', 'More pixels give a sharper picture but need a stronger graphics card for games. 1080p suits 24 inch screens, 1440p 27 inch, and 4K 27 inch and up or TVs.' ),
-		array( 'What is the most common screen resolution?', '1920 x 1080 is still the most common on desktops and laptops. On phones, sizes around 390 x 844 CSS pixels (1170 x 2532 real) and 412 x 915 are common.' ),
+		array( 'What is the most common screen resolution?', '1920 x 1080 is still the most common on desktops and laptops. On phones, sizes around 390 x 844 CSS pixels (1170 x 2532 with the pixel ratio) and 412 x 915 are common.' ),
 		array( 'Does this page store my resolution?', 'No. It is read and shown in your browser only, and nothing is sent to a server.' ),
 	),
 	'related'        => array( 'screen-size', 'screen-ratio', 'ppi-calculator', 'device-info', 'refresh-rate-test', 'dead-pixel-test' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );

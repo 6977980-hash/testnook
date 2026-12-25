@@ -44,7 +44,7 @@ return array(
 		array(
 			'What red-green color blindness is',
 			'<p>The retina has three kinds of cone cells, tuned to long (red), medium (green) and short (blue) wavelengths. Red-green color blindness happens when the long or medium cones are missing or shifted. <strong>Protan</strong> types affect the red cones: reds look darker and can be confused with greens, browns and black. <strong>Deutan</strong> types affect the green cones and are the most common of all color vision deficiencies. Each comes in a mild form (protanomaly, deuteranomaly), where colors are only weaker, and a strong form (protanopia, deuteranopia), where one cone type is missing.</p>
-<p>Red-green color blindness is usually inherited on the X chromosome, which is why it affects about 1 in 12 men but only about 1 in 200 women of European descent. It is present from birth, does not get worse, and does not affect sharpness of vision. Color vision that changes later in life is different: it can come from eye disease, diabetes or some medicines, and should always be checked by a doctor.</p>',
+<p>Red-green color blindness is usually inherited on the X chromosome, which is why it affects about 1 in 12 men but only about 1 in 200 women of Northern European descent. It is present from birth, does not get worse, and does not affect sharpness of vision. Color vision that changes later in life is different: it can come from eye disease, diabetes or some medicines, and should always be checked by a doctor.</p>',
 			'about',
 		),
 		array(
@@ -55,7 +55,7 @@ return array(
 		),
 		array(
 			'Living with red-green color blindness',
-			'<p>Most people adapt without thinking about it. A few things help: turn on the color filter in your phone or computer settings (Accessibility > Display > Color filters on iPhone, Android and Windows), use apps that name a color from the camera, and label clothes or cables. Some jobs, such as pilot, electrician, train driver and some police and armed forces roles, have color vision standards, so check them early with a formal test. Tinted glasses sold for color blindness can make some colors stand out more, but they do not restore normal color vision or help you pass a plate test.</p>',
+			'<p>Most people adapt without thinking about it. A few things help: turn on the color filter in your phone or computer settings (Accessibility > Display > Color filters on iPhone, Android and Windows), use apps that name a color from the camera, and label clothes or cables. Some jobs, such as pilot, electrician, train driver and some police and armed forces roles, have color vision standards, so check them early with a formal test. Special tinted glasses and contact lenses raise the contrast between some colors, which can make them easier to tell apart, but they do not cure color blindness.</p>',
 			'living-with-it',
 		),
 	),
@@ -72,7 +72,12 @@ return array(
 		array( 'Why are men more often red-green color blind?', 'The genes for the red and green cones sit on the X chromosome. Men have one X, so one faulty copy is enough; women need two, which is much rarer.' ),
 		array( 'Does this test check blue-yellow color blindness?', 'No. It looks at red-green only. The color vision test on this site arranges colors around the whole color circle and can also show a blue-yellow (tritan) pattern.' ),
 	),
+	'sources'        => array(
+		array( 'National Eye Institute: Color Blindness', 'https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness' ),
+		array( 'MedlinePlus Genetics (US National Library of Medicine): Color vision deficiency', 'https://medlineplus.gov/genetics/condition/color-vision-deficiency/' ),
+		array( 'Machado GM, Oliveira MM, Fernandes LAF, "A Physiologically-based Model for Simulation of Color Vision Deficiency", IEEE Transactions on Visualization and Computer Graphics, 2009', 'https://doi.org/10.1109/TVCG.2009.113' ),
+	),
 	'disclaimer'     => 'Medical disclaimer: this red-green color blind test is for information and screening only. It is not a medical test and cannot diagnose color blindness or any eye condition. Screen colors vary between devices. If you are worried about your color vision, or it has changed, see an optometrist or eye doctor.',
 	'related'        => array( 'color-vision-test', 'eye-test', 'astigmatism-test', 'blind-spot-test', 'dead-pixel-test', 'white-screen' ),
-	'updated'        => '2026-10-29',
+	'updated'        => '2026-12-25',
 );
